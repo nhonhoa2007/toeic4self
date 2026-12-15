@@ -1,0 +1,3332 @@
+[
+  {
+    "id": "01",
+    "title": "Thanh toán và hoàn tiền",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0019",
+        "word": "invoice",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "hóa đơn ghi các khoản người bán yêu cầu người mua thanh toán",
+        "collocation": "send an invoice",
+        "exampleEn": "Please send an invoice for the six desks to our accounting team.",
+        "exampleVi": "Vui lòng gửi cho phòng kế toán của chúng tôi hóa đơn mua sáu chiếc bàn làm việc.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0033",
+        "word": "receipt",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "biên lai xác nhận đã thanh toán",
+        "collocation": "keep the receipt",
+        "exampleEn": "Keep the receipt in case you need to exchange the printer.",
+        "exampleVi": "Hãy giữ biên lai phòng khi bạn cần đổi máy in.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0014",
+        "word": "refund",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "khoản tiền người bán hoặc bên cung cấp dịch vụ trả lại cho khách",
+        "collocation": "a full refund",
+        "exampleEn": "Guests who cancel at least two days before arrival receive a full refund.",
+        "exampleVi": "Khách hủy phòng ít nhất hai ngày trước ngày đến sẽ được hoàn lại toàn bộ số tiền đã trả.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0375",
+        "word": "reimburse",
+        "partOfSpeech": "động từ",
+        "meaningVi": "hoàn lại cho ai khoản chi phí họ đã ứng trước",
+        "collocation": "reimburse employees for travel expenses",
+        "exampleEn": "We reimburse employees for travel expenses at the end of each month.",
+        "exampleVi": "Cuối mỗi tháng, chúng tôi hoàn lại cho nhân viên các chi phí đi lại mà họ đã ứng trước.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0348",
+        "word": "overdue",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "đã quá hạn thanh toán",
+        "collocation": "an overdue balance",
+        "exampleEn": "The supplier put our order on hold because we had an overdue balance.",
+        "exampleVi": "Nhà cung cấp tạm dừng xử lý đơn hàng vì chúng tôi còn một khoản nợ quá hạn.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0023",
+        "word": "clerk",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "nhân viên bán hàng",
+        "collocation": "a sales clerk",
+        "exampleEn": "A sales clerk helped me find a less expensive model.",
+        "exampleVi": "Một nhân viên bán hàng đã giúp tôi tìm được mẫu có giá thấp hơn.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0042",
+        "word": "warranty",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "cam kết bảo hành sản phẩm trong một thời hạn nhất định",
+        "collocation": "under warranty",
+        "exampleEn": "The store replaced the motor free of charge because the fan was still under warranty.",
+        "exampleVi": "Cửa hàng thay động cơ miễn phí vì quạt vẫn còn trong thời hạn bảo hành.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0075",
+        "word": "coupon",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "phiếu giảm giá khi mua hàng",
+        "collocation": "use a coupon",
+        "exampleEn": "Can I use a coupon on items that are already on sale?",
+        "exampleVi": "Tôi có thể dùng phiếu giảm giá cho những mặt hàng đang được giảm giá không?",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0071",
+        "word": "merchandise",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "hàng hóa để bán tại cửa hàng",
+        "collocation": "return merchandise",
+        "exampleEn": "Customers can return merchandise to any branch within 30 days of purchase.",
+        "exampleVi": "Khách hàng có thể trả hàng tại bất kỳ chi nhánh nào trong vòng 30 ngày kể từ ngày mua.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0329",
+        "word": "cashier",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "nhân viên thu ngân tại quầy thanh toán",
+        "collocation": "ask the cashier",
+        "exampleEn": "Ask the cashier to split the payment between two cards.",
+        "exampleVi": "Hãy nhờ nhân viên thu ngân cho bạn thanh toán một phần bằng thẻ này và phần còn lại bằng thẻ khác.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0019",
+        "a": {
+          "id": "q-2c0273e4936b1149",
+          "prompt": "After repairing the elevator, the contractor sent us a detailed ___ requesting payment for parts and labor within 30 days.",
+          "options": [
+            "receipt",
+            "estimate",
+            "invoice",
+            "warranty"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Receipt là biên lai xác nhận đã thu tiền. Nhà thầu đang yêu cầu khách trả tiền trong 30 ngày tới.",
+            "Estimate là dự toán chi phí. Thang máy đã sửa xong và nhà thầu đang yêu cầu thanh toán cho công việc đã làm.",
+            "Invoice là hóa đơn yêu cầu thanh toán. “Requesting payment for parts and labor” cho biết nhà thầu đề nghị trả tiền linh kiện và tiền công.",
+            "Warranty là cam kết bảo hành. Cụm “requesting payment” cho thấy 30 ngày là thời hạn trả tiền."
+          ]
+        },
+        "b": {
+          "id": "q-1b0bccaeb18135d7",
+          "prompt": "The magazine pays freelance writers only after they submit an ___ listing the articles published and the total fee due.",
+          "options": [
+            "invoice",
+            "application",
+            "outline",
+            "assignment"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Invoice là hóa đơn tác giả gửi để yêu cầu thanh toán. “Total fee due” là tổng nhuận bút tạp chí còn phải trả.",
+            "Application là đơn xin việc hoặc đơn đăng ký. Các bài viết đã được đăng nên tác giả đang làm thủ tục nhận nhuận bút.",
+            "Outline là dàn ý bài viết. Tạp chí cần biết số tiền phải trả cho các bài đã đăng.",
+            "Assignment là nhiệm vụ được giao, chẳng hạn viết một bài báo. Tạp chí đã đăng bài và đang chờ tác giả yêu cầu thanh toán."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0033",
+        "a": {
+          "id": "q-790d2592fc3e94b7",
+          "prompt": "After you pay for parking, press the green button to print a ___ showing the amount paid and the time of payment.",
+          "options": [
+            "receipt",
+            "map",
+            "coupon",
+            "quote"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Receipt là biên lai. Số tiền đã trả và thời điểm thanh toán là hai thông tin giúp xác nhận giao dịch.",
+            "Map là sơ đồ giúp tìm đường trong bãi xe. Máy cần in thông tin giao dịch vừa hoàn tất.",
+            "Coupon là phiếu giảm giá. Khách đã trả phí đỗ xe và cần in chứng từ cho giao dịch vừa hoàn tất.",
+            "Quote là báo giá trước khi khách quyết định mua dịch vụ. “Amount paid” cho biết số tiền thực tế đã trả."
+          ]
+        },
+        "b": {
+          "id": "q-20f5bb6fb6eedb69",
+          "prompt": "To prove that she had paid the course fee in cash, Lan showed her manager the ___ issued by the training center.",
+          "options": [
+            "schedule",
+            "receipt",
+            "invoice",
+            "certificate"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Schedule cho biết lịch học. Dù có tên khóa học, lịch này không chứng minh Lan đã đóng tiền.",
+            "Receipt là biên lai trung tâm cấp khi nhận tiền. “Prove that she had paid” cho thấy Lan cần chứng minh mình đã thanh toán.",
+            "Invoice ghi khoản học phí cần trả. Nếu chưa có xác nhận đã thu tiền, hóa đơn này chưa chứng minh được Lan đã nộp tiền mặt.",
+            "Certificate thường xác nhận việc hoàn thành khóa học. Quản lý cần bằng chứng về khoản tiền mặt đã nộp."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0014",
+        "a": {
+          "id": "q-6edd511136028272",
+          "prompt": "When the airline canceled our flight, we chose a full ___ to our original credit card instead of a travel voucher.",
+          "options": [
+            "deposit",
+            "discount",
+            "fare",
+            "refund"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Deposit là tiền đặt cọc để giữ chỗ. Hãng đã hủy chuyến và khách muốn nhận lại tiền vé.",
+            "Discount giúp giảm giá vé khi mua. Khách đã thanh toán và muốn tiền về lại thẻ.",
+            "Fare là giá vé hành khách trả cho hãng. Chỗ trống cần tên khoản tiền đi theo chiều ngược lại.",
+            "Refund là khoản tiền hoàn lại. Cụm “to our original credit card” cho biết hãng trả tiền về thẻ dùng để mua vé."
+          ]
+        },
+        "b": {
+          "id": "q-0012f118dcfe3620",
+          "prompt": "To get my money back after the bookstore charged me twice for one order, I requested a ___ of the extra payment.",
+          "options": [
+            "summary",
+            "replacement",
+            "refund",
+            "renewal"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Summary là bản tóm tắt. Bản kê giao dịch có thể giúp phát hiện lỗi nhưng không trả lại số tiền bị thu thừa.",
+            "Replacement là hàng thay thế. Khách muốn lấy lại khoản tiền bị thu lần thứ hai nên cần yêu cầu hoàn tiền.",
+            "Refund là khoản tiền được hoàn lại. “Charged me twice” cho thấy khách cần lấy lại số tiền bị thu lần thứ hai.",
+            "Renewal là việc gia hạn, chẳng hạn gia hạn thẻ hội viên. Khách chỉ mua một đơn hàng và bị tính tiền hai lần."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0375",
+        "a": {
+          "id": "q-f66452bf92ffc593",
+          "prompt": "If you buy packing supplies with your own money, the warehouse will ___ you for the exact amount on the receipt.",
+          "options": [
+            "charge",
+            "reimburse",
+            "invoice",
+            "fine"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Charge you nghĩa là thu tiền của bạn. Bạn đã dùng tiền cá nhân mua vật tư nên kho cần trả lại khoản đó.",
+            "Reimburse you nghĩa là hoàn lại tiền bạn đã ứng. “With your own money” và số tiền trên biên lai cho biết kho sẽ hoàn bao nhiêu.",
+            "Invoice you là gửi hóa đơn yêu cầu bạn trả tiền. Ở đây chính bạn là người đã chi tiền cho kho.",
+            "Fine you là phạt tiền bạn vì vi phạm. Mua vật tư cho kho là một khoản chi hộ."
+          ]
+        },
+        "b": {
+          "id": "q-52a59878c0928019",
+          "prompt": "The conference organizer will ___ speakers for their hotel expenses once they submit proof that they paid for their rooms.",
+          "options": [
+            "reserve",
+            "register",
+            "reimburse",
+            "bill"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Reserve là đặt trước, chẳng hạn “reserve a room”. Các diễn giả đã tự thanh toán tiền phòng.",
+            "Register speakers là đăng ký cho diễn giả tham dự hội nghị. Chứng từ thanh toán tiền phòng được dùng để xác định khoản chi cần hoàn.",
+            "Reimburse someone for something là hoàn lại chi phí cho ai. Diễn giả phải nộp bằng chứng đã tự trả tiền phòng để được hoàn khoản đó.",
+            "Bill speakers là yêu cầu diễn giả trả tiền. Các diễn giả đã thanh toán tiền phòng và đang cung cấp chứng từ cho ban tổ chức."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0348",
+        "a": {
+          "id": "q-9a3aeb4aa29ffe5b",
+          "prompt": "The rent for our office was due on May 1 and remains unpaid, so it is now ___ and a late fee applies.",
+          "options": [
+            "optional",
+            "discounted",
+            "overdue",
+            "upcoming"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Optional nghĩa là tùy chọn. Tiền thuê văn phòng có hạn thanh toán cụ thể và còn bị tính phí trả chậm.",
+            "Discounted nghĩa là được giảm giá. Phí trả chậm làm tăng số tiền phải trả.",
+            "Overdue nghĩa là quá hạn thanh toán. Tiền thuê đến hạn ngày 1 tháng 5 mà vẫn chưa trả nên đã phát sinh phí trả chậm.",
+            "Upcoming nghĩa là sắp tới. Khoản tiền này đã đến hạn và bắt đầu bị tính phí trả chậm."
+          ]
+        },
+        "b": {
+          "id": "q-d9a4021ef01a5f64",
+          "prompt": "Our billing system flags an invoice as ___ if the due date has passed and the customer still owes the full amount.",
+          "options": [
+            "refundable",
+            "settled",
+            "prepaid",
+            "overdue"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Refundable nghĩa là có thể được hoàn tiền. Ở đây khách chưa thanh toán nên chưa phát sinh khoản tiền để hoàn.",
+            "Settled nghĩa là đã thanh toán xong. “Still owes the full amount” cho biết khách vẫn còn nợ toàn bộ số tiền.",
+            "Prepaid nghĩa là đã trả trước. Khoản này đã qua hạn mà khách vẫn chưa trả.",
+            "Overdue nghĩa là quá hạn. Hệ thống gắn nhãn này khi đã qua hạn mà vẫn chưa nhận được tiền."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "Email công việc",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0018",
+        "word": "deadline",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "hạn chót để hoàn thành công việc hoặc nộp tài liệu",
+        "collocation": "extend the deadline",
+        "exampleEn": "Could you extend the deadline for the budget report to Friday?",
+        "exampleVi": "Anh có thể gia hạn nộp báo cáo ngân sách đến thứ Sáu được không?",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0027",
+        "word": "enclose",
+        "partOfSpeech": "động từ",
+        "meaningVi": "gửi kèm giấy tờ hoặc vật khác trong thư hay gói hàng",
+        "collocation": "enclose a copy",
+        "exampleEn": "Please enclose a copy of your membership card when you mail the application.",
+        "exampleVi": "Khi gửi đơn qua đường bưu điện, vui lòng gửi kèm bản sao thẻ hội viên.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0189",
+        "word": "download",
+        "partOfSpeech": "động từ",
+        "meaningVi": "tải tệp từ mạng về thiết bị của mình",
+        "collocation": "download the form",
+        "exampleEn": "Use the link in my email to download the form to your laptop.",
+        "exampleVi": "Hãy dùng liên kết trong email của tôi để tải mẫu đơn về máy tính xách tay của bạn.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0050",
+        "word": "notify",
+        "partOfSpeech": "động từ",
+        "meaningVi": "thông báo cho ai biết về một sự việc",
+        "collocation": "notify staff of changes",
+        "exampleEn": "We notify staff of changes to the shift schedule by email.",
+        "exampleVi": "Chúng tôi thông báo cho nhân viên qua email mỗi khi lịch làm việc theo ca thay đổi.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0337",
+        "word": "promptly",
+        "partOfSpeech": "trạng từ",
+        "meaningVi": "ngay, không chậm trễ",
+        "collocation": "respond promptly",
+        "exampleEn": "Please respond promptly so we can confirm the number of guests for lunch.",
+        "exampleVi": "Vui lòng trả lời ngay để chúng tôi có thể chốt số khách dùng bữa trưa.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0006",
+        "word": "memo",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "thông báo ngắn lưu hành nội bộ",
+        "collocation": "send a memo",
+        "exampleEn": "The office manager will send a memo about the new parking rules.",
+        "exampleVi": "Trưởng phòng hành chính sẽ gửi thông báo nội bộ về quy định đỗ xe mới.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0035",
+        "word": "caller",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "người gọi điện đến",
+        "collocation": "ask the caller",
+        "exampleEn": "Please ask the caller for an email address so I can send a quote.",
+        "exampleVi": "Vui lòng xin địa chỉ email của người gọi để tôi gửi báo giá.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0122",
+        "word": "folder",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "thư mục dùng để sắp xếp thư hoặc tệp trên máy tính",
+        "collocation": "a separate folder",
+        "exampleEn": "I keep all emails from suppliers in a separate folder.",
+        "exampleVi": "Tôi lưu tất cả email của nhà cung cấp trong một thư mục riêng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0126",
+        "word": "calendar",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "lịch dùng để theo dõi các cuộc hẹn và công việc",
+        "collocation": "check your calendar",
+        "exampleEn": "Could you check your calendar before I send the meeting invitation?",
+        "exampleVi": "Bạn có thể xem lại lịch làm việc trước khi tôi gửi thư mời họp được không?",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0222",
+        "word": "paperwork",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "giấy tờ cần hoàn tất cho một thủ tục",
+        "collocation": "complete the paperwork",
+        "exampleEn": "Please complete the paperwork and email a scanned copy to Human Resources.",
+        "exampleVi": "Vui lòng hoàn tất giấy tờ rồi gửi bản quét qua email cho phòng nhân sự.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0018",
+        "a": {
+          "id": "q-891bd42e25cff883",
+          "prompt": "The email sets Friday at noon as the ___ for submitting bids and warns that late bids will be rejected.",
+          "options": [
+            "reminder",
+            "deadline",
+            "venue",
+            "procedure"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Reminder là lời nhắc. Email ấn định trưa thứ Sáu làm mốc cuối cùng để nộp hồ sơ dự thầu.",
+            "Deadline là hạn chót. “Late bids will be rejected” cho biết hồ sơ nộp sau trưa thứ Sáu sẽ bị loại.",
+            "Venue là địa điểm tổ chức sự kiện. “Friday at noon” chỉ thời gian.",
+            "Procedure là quy trình, chẳng hạn các bước nộp hồ sơ. Email ở đây ấn định một mốc thời gian."
+          ]
+        },
+        "b": {
+          "id": "q-47367054ed16500c",
+          "prompt": "According to the editor’s email, writers who miss tonight’s submission ___ by even a minute must wait until next month to publish their work.",
+          "options": [
+            "deadline",
+            "fee",
+            "policy",
+            "format"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Deadline là hạn chót. Cụm “by even a minute” cho thấy nộp bài trễ dù chỉ một phút cũng là lỡ hạn. Theo email, khi đó tác giả phải chờ đến tháng sau mới được đăng bài.",
+            "Fee là phí nộp bài. Cụm “by even a minute” đề cập đến thời gian nộp trễ.",
+            "Policy là quy định nộp bài. “By even a minute” cho thấy tác giả lỡ một mốc thời gian cụ thể.",
+            "Format là quy cách trình bày. Khi bài viết sai quy cách, người ta thường nói “use the wrong format”."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0027",
+        "a": {
+          "id": "q-02fb4a0f829ba889",
+          "prompt": "In her email, the recruiter asked me to ___ two signed copies of the contract in the return envelope before sealing it.",
+          "options": [
+            "scan",
+            "file",
+            "print",
+            "enclose"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Scan là quét tài liệu để tạo bản điện tử. Nhà tuyển dụng yêu cầu bỏ hai bản giấy đã ký vào phong bì.",
+            "File là lưu tài liệu vào hồ sơ. Phong bì hồi đáp dùng để gửi lại hợp đồng cho nhà tuyển dụng.",
+            "Print là in tài liệu ra giấy. Cả hai bản đã được ký và chỉ còn chờ cho vào phong bì.",
+            "Enclose nghĩa là cho tài liệu vào phong bì để gửi kèm. “In the return envelope” và “before sealing it” chỉ rõ thao tác này."
+          ]
+        },
+        "b": {
+          "id": "q-a41a5b98761bac99",
+          "prompt": "Please ___ the original packing slip with the damaged goods so our returns team can find it inside the package.",
+          "options": [
+            "email",
+            "enclose",
+            "compare",
+            "replace"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Email là gửi qua thư điện tử. Nhóm xử lý hàng trả lại cần bản gốc bên trong kiện hàng.",
+            "Enclose A with B nghĩa là gửi kèm A cùng B. Nhân viên cần tìm thấy phiếu đóng gói ngay trong kiện hàng trả lại.",
+            "Compare A with B là đối chiếu A với B. Đối chiếu phiếu với hàng chưa đảm bảo phiếu được gửi cùng hàng.",
+            "Replace A with B là thay A bằng B. Khách cần gửi cả phiếu gốc lẫn hàng lỗi."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0189",
+        "a": {
+          "id": "q-16a5ed68b1e6e283",
+          "prompt": "To read the manual offline, ___ it from the supplier’s website to your tablet before leaving the office.",
+          "options": [
+            "download",
+            "upload",
+            "preview",
+            "bookmark"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Download nghĩa là tải về. “From the supplier’s website to your tablet” cho biết tệp đi từ trang web về máy tính bảng để đọc khi mất kết nối.",
+            "Upload là tải lên, chẳng hạn đưa tệp từ máy tính bảng lên trang web. Câu này mô tả chiều truyền ngược lại.",
+            "Preview là xem trước nội dung. Xem trước trên trang web chưa tạo bản lưu để đọc khi không có mạng.",
+            "Bookmark là đánh dấu trang để tìm lại đường dẫn. Muốn đọc ngoại tuyến, bạn cần lưu tệp về máy."
+          ]
+        },
+        "b": {
+          "id": "q-eda8fbe9416e135a",
+          "prompt": "Before the link in the auditor’s email expires, please ___ the sales figures from the online portal and save a copy on your laptop.",
+          "options": [
+            "delete",
+            "rename",
+            "upload",
+            "download"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Delete là xóa. Đề yêu cầu lưu một bản số liệu trên máy tính trước khi liên kết hết hạn. Xóa số liệu trên cổng thông tin không tạo ra bản sao đó.",
+            "Rename là đổi tên tệp. Đổi tên tệp trực tuyến vẫn chưa giúp bạn có bản lưu khi liên kết hết hạn.",
+            "Upload là tải dữ liệu lên mạng. “From the online portal” cho thấy số liệu cần được chuyển từ cổng thông tin về máy.",
+            "Download là tải về. Liên kết sắp hết hạn nên người nhận cần tải số liệu về để lưu một bản trên máy."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0050",
+        "a": {
+          "id": "q-ae070b67487f38c5",
+          "prompt": "Please ___ all applicants of the new interview location by email so that no one goes to the old office.",
+          "options": [
+            "invite",
+            "assign",
+            "notify",
+            "request"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Invite someone to a place là mời ai đến một nơi. Sau “applicants” ở đây là “of” và thông tin cần báo.",
+            "Assign someone to a team là phân công ai vào một nhóm. Mục đích của email là báo địa điểm mới cho ứng viên.",
+            "Notify someone of something là thông báo cho ai biết điều gì. Ứng viên cần biết địa điểm mới để tránh đến nhầm văn phòng.",
+            "Request thường đi với một yêu cầu cụ thể, chẳng hạn “request a reply”. Địa điểm phỏng vấn mới là thông tin cần gửi cho ứng viên."
+          ]
+        },
+        "b": {
+          "id": "q-c609063066ce4d2a",
+          "prompt": "When a shipment arrives, the receiving clerk must ___ the purchasing team by email that the goods are ready for inspection.",
+          "options": [
+            "notify",
+            "contact",
+            "instruct",
+            "consult"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Notify someone that… nghĩa là thông báo cho ai biết một việc. Email báo cho bộ phận mua hàng biết họ đã có thể kiểm tra lô hàng.",
+            "Contact the team là liên hệ với nhóm. Để nêu nội dung cần báo, có thể viết “contact the team to say that…”. Ở đây “that” mở đầu nội dung thông báo trực tiếp.",
+            "Instruct thường dùng để hướng dẫn ai làm gì, như “instruct the team to check the goods”. Email chỉ báo tình trạng lô hàng.",
+            "Consult the purchasing team là hỏi ý kiến bộ phận mua hàng. Nhân viên nhận hàng đã biết hàng sẵn sàng và cần báo tin cho họ."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0337",
+        "a": {
+          "id": "q-5f08857a62abe693",
+          "prompt": "The courier is leaving in five minutes, so please confirm the delivery address ___ by replying to this email.",
+          "options": [
+            "weekly",
+            "promptly",
+            "eventually",
+            "repeatedly"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Weekly nghĩa là hằng tuần. Đây là một lần xác nhận địa chỉ trong vòng vài phút.",
+            "Promptly nghĩa là ngay, không chậm trễ. Người giao hàng sẽ đi sau năm phút nữa nên người gửi cần bạn xác nhận địa chỉ ngay.",
+            "Eventually nghĩa là sau cùng, có thể sau một thời gian dài. Người gửi cần câu trả lời ngay trong vòng năm phút.",
+            "Repeatedly nghĩa là nhiều lần. Người gửi cần bạn xác nhận địa chỉ một lần cho kịp giờ giao hàng."
+          ]
+        },
+        "b": {
+          "id": "q-b1a3667c2d2d5bfd",
+          "prompt": "The help desk responded so ___ to my email about the broken projector that a technician arrived less than two minutes later.",
+          "options": [
+            "formally",
+            "regularly",
+            "briefly",
+            "promptly"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Formally là một cách trang trọng. Việc kỹ thuật viên tới sau chưa đầy hai phút cho thấy tốc độ phản hồi.",
+            "Regularly là đều đặn theo thời gian. Câu chỉ kể về một lần báo hỏng máy chiếu.",
+            "Briefly là ngắn gọn. “Less than two minutes later” đo thời gian chờ kỹ thuật viên đến, không cho biết độ dài email.",
+            "Promptly diễn tả việc phản hồi ngay. Kỹ thuật viên đã đến sau chưa đầy hai phút, cho thấy bộ phận hỗ trợ xử lý rất nhanh."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "Tuyển dụng",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0028",
+        "word": "applicant",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "người nộp đơn xin việc",
+        "collocation": "a job applicant",
+        "exampleEn": "Each job applicant receives a tracking number by email.",
+        "exampleVi": "Mỗi ứng viên đều nhận được mã theo dõi hồ sơ qua email.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0013",
+        "word": "supervisor",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "người quản lý trực tiếp công việc của nhân viên",
+        "collocation": "an immediate supervisor",
+        "exampleEn": "Your immediate supervisor will review your progress every Friday.",
+        "exampleVi": "Người quản lý trực tiếp sẽ đánh giá tiến độ công việc của bạn vào mỗi thứ Sáu.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0199",
+        "word": "supervise",
+        "partOfSpeech": "động từ",
+        "meaningVi": "giám sát công việc của nhân viên",
+        "collocation": "supervise a team",
+        "exampleEn": "The new bakery manager will supervise a team of six bakers.",
+        "exampleVi": "Quản lý mới của tiệm bánh sẽ giám sát công việc của sáu thợ làm bánh.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0150",
+        "word": "eligible",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "đủ điều kiện theo quy định",
+        "collocation": "be eligible for a bonus",
+        "exampleEn": "New employees are eligible for a bonus after six months of service.",
+        "exampleVi": "Nhân viên mới đủ điều kiện nhận thưởng sau sáu tháng làm việc.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0645",
+        "word": "recruitment",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "việc tìm kiếm và tuyển chọn nhân viên",
+        "collocation": "a recruitment campaign",
+        "exampleEn": "The hotel launched a recruitment campaign to fill 30 positions before the summer holidays.",
+        "exampleVi": "Khách sạn mở đợt tuyển dụng nhằm tuyển đủ người cho 30 vị trí trước kỳ nghỉ hè.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0026",
+        "word": "résumé",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "bản tóm tắt học vấn, kỹ năng và kinh nghiệm làm việc dùng khi xin việc",
+        "collocation": "update your résumé",
+        "exampleEn": "Update your résumé to include the accounting course you just completed.",
+        "exampleVi": "Hãy cập nhật CV của bạn để bổ sung khóa học kế toán vừa hoàn thành.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0533",
+        "word": "recruiter",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "chuyên viên tuyển dụng",
+        "collocation": "speak with a recruiter",
+        "exampleEn": "I spoke with a recruiter about job openings at the new branch.",
+        "exampleVi": "Tôi đã trao đổi với một chuyên viên tuyển dụng về các vị trí còn trống tại chi nhánh mới.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0237",
+        "word": "trainee",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "nhân viên đang được đào tạo để làm một công việc",
+        "collocation": "a management trainee",
+        "exampleEn": "As a management trainee, Mai spends two months in each department.",
+        "exampleVi": "Là quản trị viên tập sự, Mai làm việc hai tháng ở mỗi phòng ban.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0159",
+        "word": "certificate",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "giấy chứng nhận đã hoàn thành khóa học",
+        "collocation": "a certificate of completion",
+        "exampleEn": "The training center will mail you a certificate of completion after the final class.",
+        "exampleVi": "Sau buổi học cuối cùng, trung tâm đào tạo sẽ gửi giấy chứng nhận hoàn thành khóa học cho bạn qua đường bưu điện.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0307",
+        "word": "intern",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "thực tập sinh làm việc trong thời gian ngắn để tích lũy kinh nghiệm",
+        "collocation": "a summer intern",
+        "exampleEn": "Our summer intern interviewed customers for a market research project.",
+        "exampleVi": "Thực tập sinh mùa hè của chúng tôi đã phỏng vấn khách hàng cho một dự án nghiên cứu thị trường.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0028",
+        "a": {
+          "id": "q-3ffdb6ff6af46e3f",
+          "prompt": "Each ___ for the graphic design position must submit three samples of previous work along with a résumé.",
+          "options": [
+            "recruiter",
+            "applicant",
+            "interviewer",
+            "employer"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Recruiter là chuyên viên tuyển dụng. Người phải gửi sản phẩm mẫu kèm CV là người muốn nhận việc thiết kế.",
+            "Applicant là ứng viên. Cụm “for the graphic design position” cho biết vị trí mà người nộp CV và ba sản phẩm mẫu muốn ứng tuyển.",
+            "Interviewer là người phỏng vấn. Ba sản phẩm mẫu dùng để đánh giá tay nghề của người xin việc, còn người phỏng vấn xem xét các sản phẩm đó.",
+            "Employer là bên sử dụng lao động. Trong tin tuyển dụng, bên này nhận CV và sản phẩm mẫu của người xin việc."
+          ]
+        },
+        "b": {
+          "id": "q-a5d080ec296f1a97",
+          "prompt": "Of the twelve people seeking the delivery driver position, only one ___ held the required license.",
+          "options": [
+            "instructor",
+            "inspector",
+            "passenger",
+            "applicant"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Instructor là người hướng dẫn. Câu này xét bằng lái của mười hai người xin việc lái xe giao hàng.",
+            "Inspector là người kiểm tra. Ở đây, chính người xin việc phải đáp ứng yêu cầu về bằng lái.",
+            "Passenger là hành khách. Cả mười hai người đều muốn lái xe giao hàng cho công ty.",
+            "Applicant là ứng viên. “Seeking the delivery driver position” cho biết cả mười hai người đều xin việc lái xe giao hàng, nhưng chỉ một người có đúng loại bằng lái cần thiết."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0013",
+        "a": {
+          "id": "q-f35965b2e5106247",
+          "prompt": "The shift ___ assigns each cashier a register and approves all requests for breaks.",
+          "options": [
+            "trainee",
+            "supplier",
+            "supervisor",
+            "recruiter"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Trainee là nhân viên tập sự. Việc phân quầy và duyệt giờ nghỉ đòi hỏi quyền quản lý cả ca.",
+            "Supplier là nhà cung cấp. Công việc phân quầy và duyệt giờ nghỉ thuộc phạm vi quản lý nhân viên của cửa hàng.",
+            "Supervisor là người quản lý trực tiếp. Phân quầy cho từng nhân viên thu ngân và duyệt giờ nghỉ là hai nhiệm vụ của người phụ trách ca.",
+            "Recruiter là chuyên viên tuyển dụng. Các nhân viên thu ngân ở đây đã vào ca và cần được phân quầy."
+          ]
+        },
+        "b": {
+          "id": "q-317ade58bc855cd3",
+          "prompt": "On the reference form, enter the name of your former ___, the person you reported to directly in your last job.",
+          "options": [
+            "supervisor",
+            "client",
+            "assistant",
+            "trainee"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Supervisor là người quản lý trực tiếp. “Reported to directly” cho biết đây là cấp trên mà bạn từng trực tiếp báo cáo công việc.",
+            "Client là khách hàng sử dụng dịch vụ. Biểu mẫu hỏi về quan hệ cấp trên và nhân viên ở công việc trước.",
+            "Assistant là trợ lý. Thông thường trợ lý báo cáo công việc cho người mình hỗ trợ, còn câu này hỏi bạn từng báo cáo cho ai.",
+            "Trainee là nhân viên tập sự. Người cần ghi tên là cấp trên từng nhận báo cáo trực tiếp từ bạn."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0199",
+        "a": {
+          "id": "q-c44bfc8e54ae2fff",
+          "prompt": "The site manager will ___ the painters throughout the job, checking their work and correcting any mistakes.",
+          "options": [
+            "hire",
+            "replace",
+            "promote",
+            "supervise"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Hire là thuê người làm việc. “Throughout the job” cho thấy người quản lý theo sát thợ trong suốt quá trình sơn.",
+            "Replace là thay thế. Người quản lý vẫn kiểm tra phần việc do chính các thợ sơn thực hiện.",
+            "Promote là thăng chức. Việc theo dõi thợ sơn để sửa lỗi trong suốt quá trình làm việc không làm thay đổi chức vụ của họ.",
+            "Supervise là giám sát. “Checking their work and correcting any mistakes” mô tả cụ thể cách người quản lý giám sát nhóm thợ sơn."
+          ]
+        },
+        "b": {
+          "id": "q-02e3b0732d5baaaf",
+          "prompt": "A senior agent must ___ new staff during their first customer calls to make sure they follow the script.",
+          "options": [
+            "interview",
+            "supervise",
+            "recruit",
+            "transfer"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Interview là phỏng vấn. Nhân viên mới đã bắt đầu trao đổi với khách qua điện thoại. Nhiệm vụ ở đây là theo dõi cách họ làm việc.",
+            "Supervise là giám sát. Nhân viên có kinh nghiệm cần theo dõi các cuộc gọi đầu tiên để bảo đảm người mới nói đúng kịch bản.",
+            "Recruit là tuyển người. “New staff” chỉ những người đã được nhận vào làm và đang thực hiện công việc.",
+            "Transfer là điều chuyển nhân viên. Trong lúc nhân viên mới trao đổi với khách qua điện thoại, người phụ trách cần kiểm tra xem họ có làm theo kịch bản hay không."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0150",
+        "a": {
+          "id": "q-6b6bd2b4461e27ca",
+          "prompt": "Applying is voluntary, but under the hiring policy, only candidates with at least two years of sales experience are ___ to apply for this position.",
+          "options": [
+            "eligible",
+            "eager",
+            "required",
+            "reluctant"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Eligible to apply là đủ điều kiện ứng tuyển. Chính sách tuyển dụng quy định ứng viên phải có ít nhất hai năm kinh nghiệm bán hàng.",
+            "Eager to apply là háo hức muốn ứng tuyển. Quy định về số năm kinh nghiệm không cho biết ứng viên có hào hứng hay không.",
+            "Required to apply nghĩa là bắt buộc phải nộp đơn. “Applying is voluntary” cho biết việc ứng tuyển là tự nguyện. Hai năm kinh nghiệm là điều kiện để được ứng tuyển.",
+            "Reluctant to apply là ngần ngại ứng tuyển. “Under the hiring policy” báo hiệu một quy định của công ty chứ không nói về tâm lý ứng viên."
+          ]
+        },
+        "b": {
+          "id": "q-58fc6905c37f7321",
+          "prompt": "Having passed the final exam, Linh now meets all the requirements and is ___ for a training grant.",
+          "options": [
+            "responsible",
+            "grateful",
+            "eligible",
+            "late"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Responsible for là chịu trách nhiệm về việc gì. Việc thi đỗ giúp Linh đáp ứng tiêu chí nhận trợ cấp, còn câu không đề cập đến trách nhiệm quản lý khoản tiền này.",
+            "Grateful for nghĩa là biết ơn vì điều gì. Kết quả thi cho biết Linh đã đạt yêu cầu, còn câu chưa nói cô đã nhận tiền hay bày tỏ lòng biết ơn.",
+            "Eligible for là đủ điều kiện nhận. “Meets all the requirements” xác nhận Linh đã đáp ứng mọi điều kiện để được cấp kinh phí đào tạo.",
+            "Late for là đến muộn hoặc trễ hạn. Câu đề cập đến kết quả thi và các yêu cầu xét trợ cấp, không nêu hạn nộp hồ sơ."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0645",
+        "a": {
+          "id": "q-c3d7bb1f05536da7",
+          "prompt": "To attract more engineering graduates, the firm moved part of its ___ budget from newspaper job ads to university career fairs.",
+          "options": [
+            "maintenance",
+            "recruitment",
+            "training",
+            "payroll"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Maintenance là việc bảo trì. Đăng tin tìm kỹ sư mới tốt nghiệp và dự hội chợ việc làm đều nhằm tìm nhân sự.",
+            "Recruitment là việc tuyển dụng. Cả quảng cáo tuyển người trên báo lẫn hội chợ việc làm đều là cách tiếp cận ứng viên mới tốt nghiệp.",
+            "Training là đào tạo. Khoản tiền này dùng để thu hút kỹ sư mới tốt nghiệp, còn chi phí đào tạo thường dành cho các khóa học.",
+            "Payroll là quỹ lương của nhân viên. Khoản tiền này dành cho quảng cáo tuyển người và hội chợ việc làm, chứ không dùng để trả lương."
+          ]
+        },
+        "b": {
+          "id": "q-1e7a52afd38bcd2b",
+          "prompt": "With all nursing positions now filled, the clinic has stopped ___ and will no longer accept job applications.",
+          "options": [
+            "orientation",
+            "scheduling",
+            "recruitment",
+            "supervision"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Orientation là hoạt động giới thiệu công việc cho người mới. Phòng khám vừa tuyển đủ người nên có thể vẫn cần hướng dẫn họ làm quen với công việc.",
+            "Scheduling là việc xếp lịch. Khi đã có đủ điều dưỡng, phòng khám vẫn cần phân ca cho họ.",
+            "Recruitment là việc tuyển dụng. Phòng khám đã tuyển đủ điều dưỡng nên ngừng nhận hồ sơ xin việc.",
+            "Supervision là việc giám sát. Ngừng nhận hồ sơ chỉ liên quan đến việc tuyển người, còn nhân viên đang làm việc vẫn cần được giám sát."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "Lịch họp",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0102",
+        "word": "attendee",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "người tham dự một cuộc họp hoặc sự kiện",
+        "collocation": "a conference attendee",
+        "exampleEn": "Each conference attendee received a map of the exhibition halls.",
+        "exampleVi": "Mỗi người tham dự hội nghị đều nhận được một sơ đồ các phòng triển lãm.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0175",
+        "word": "venue",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "địa điểm tổ chức sự kiện",
+        "collocation": "book a venue",
+        "exampleEn": "We need to book a venue with space for ten display booths.",
+        "exampleVi": "Chúng ta cần đặt một địa điểm đủ chỗ cho mười gian trưng bày.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0065",
+        "word": "postpone",
+        "partOfSpeech": "động từ",
+        "meaningVi": "hoãn một sự kiện đến thời điểm muộn hơn",
+        "collocation": "postpone a meeting",
+        "exampleEn": "We had to postpone the budget meeting until the sales figures were available.",
+        "exampleVi": "Chúng tôi phải hoãn cuộc họp bàn về ngân sách đến khi có số liệu bán hàng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0077",
+        "word": "reschedule",
+        "partOfSpeech": "động từ",
+        "meaningVi": "đổi ngày hoặc giờ đã định cho một sự kiện",
+        "collocation": "reschedule an interview",
+        "exampleEn": "The recruiter called to reschedule my interview because the manager had another appointment at the same time.",
+        "exampleVi": "Chuyên viên tuyển dụng gọi điện để đổi lịch phỏng vấn của tôi vì người quản lý có một cuộc hẹn khác vào cùng giờ.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0086",
+        "word": "upcoming",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "sắp diễn ra",
+        "collocation": "an upcoming conference",
+        "exampleEn": "The team is preparing name tags for the upcoming conference.",
+        "exampleVi": "Cả nhóm đang chuẩn bị thẻ tên cho hội nghị sắp tới.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0016",
+        "word": "workshop",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "buổi học thực hành theo nhóm",
+        "collocation": "a writing workshop",
+        "exampleEn": "At the writing workshop, we worked in pairs to improve our sales emails.",
+        "exampleVi": "Trong buổi thực hành viết, chúng tôi làm việc theo cặp để trau chuốt nội dung email chào hàng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0029",
+        "word": "seminar",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "hội thảo chuyên đề",
+        "collocation": "attend a seminar",
+        "exampleEn": "Our store managers will attend a seminar on customer loyalty.",
+        "exampleVi": "Các quản lý cửa hàng của chúng tôi sẽ dự hội thảo chuyên đề về lòng trung thành của khách hàng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0250",
+        "word": "presenter",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "người thuyết trình",
+        "collocation": "introduce the presenter",
+        "exampleEn": "The host will introduce the presenter before the product demonstration.",
+        "exampleVi": "Người dẫn chương trình sẽ giới thiệu người thuyết trình trước phần trình diễn sản phẩm.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0395",
+        "word": "microphone",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "micrô dùng để thu giọng nói",
+        "collocation": "a wireless microphone",
+        "exampleEn": "Please pass the wireless microphone to the person in the back row.",
+        "exampleVi": "Vui lòng chuyển micrô không dây cho người ở hàng ghế cuối.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0397",
+        "word": "projector",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "máy chiếu",
+        "collocation": "connect a laptop to a projector",
+        "exampleEn": "I connected my laptop to the projector so everyone could see the new floor plan.",
+        "exampleVi": "Tôi kết nối máy tính xách tay với máy chiếu để mọi người cùng xem sơ đồ mặt bằng mới.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0102",
+        "a": {
+          "id": "q-015f5444fd38065a",
+          "prompt": "During the webinar, each ___ may view the slides and submit questions but cannot speak or manage the session.",
+          "options": [
+            "organizer",
+            "speaker",
+            "administrator",
+            "attendee"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Organizer là người tổ chức. Quyền của người được mô tả chỉ giới hạn ở việc xem trang trình chiếu và gửi câu hỏi, không bao gồm điều hành buổi hội thảo.",
+            "Speaker là diễn giả. Cụm “cannot speak” cho biết người này không có quyền phát biểu.",
+            "Administrator là quản trị viên. Người trong câu không có quyền quản lý phiên họp trực tuyến như một quản trị viên.",
+            "Attendee là người tham dự. Người này được xem các trang trình chiếu và gửi câu hỏi nhưng không được phát biểu hay điều hành buổi hội thảo."
+          ]
+        },
+        "b": {
+          "id": "q-d8cd3cde34084a98",
+          "prompt": "The registration fee is $40 per ___, so the company paid $200 for five employees to take part in the seminar.",
+          "options": [
+            "attendee",
+            "company",
+            "session",
+            "department"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Attendee là người tham dự. Công ty trả 40 đô la cho mỗi nhân viên dự hội thảo, tổng cộng 200 đô la cho năm người.",
+            "Company là công ty. Chỉ có một công ty thanh toán, còn mức phí 40 đô la được nhân với số nhân viên tham dự.",
+            "Session là một buổi học hoặc buổi họp. Con số năm ở đây chỉ số nhân viên đi dự cùng một hội thảo.",
+            "Department là phòng ban. Tổng phí được tính theo năm người đi dự, dù họ có thể làm cùng một phòng."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0175",
+        "a": {
+          "id": "q-62a10fc4bea963c5",
+          "prompt": "The invitation lists the Riverside Hotel as the ___ for the annual sales meeting and includes directions to its main entrance.",
+          "options": [
+            "venue",
+            "agenda",
+            "duration",
+            "format"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Venue là địa điểm tổ chức. Tên khách sạn và chỉ dẫn đến cửa chính cho biết nơi diễn ra cuộc họp kinh doanh thường niên.",
+            "Agenda là chương trình nghị sự. Tên khách sạn cho biết nơi họp, còn chương trình nghị sự liệt kê các nội dung sẽ bàn.",
+            "Duration là thời lượng. Chỉ dẫn đến cửa khách sạn giúp người dự tìm đường, còn thời lượng cho biết cuộc họp kéo dài bao lâu.",
+            "Format là hình thức tổ chức. Tên riêng của khách sạn xác định địa điểm cụ thể của cuộc họp."
+          ]
+        },
+        "b": {
+          "id": "q-592f523589fc04c9",
+          "prompt": "Since the lecture hall seats only 80 people, we need a larger ___ for the 150 guests who have accepted our invitation.",
+          "options": [
+            "audience",
+            "staff",
+            "venue",
+            "stage"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Audience là khán giả. Đã có 150 khách nhận lời mời nên điều cần tăng là số chỗ ngồi.",
+            "Staff là đội ngũ nhân viên. Thuê thêm người phục vụ cũng không giải quyết được tình trạng thiếu chỗ ngồi.",
+            "Venue là địa điểm tổ chức. Giảng đường hiện tại chỉ có 80 chỗ nên cần tìm nơi rộng hơn để đón đủ 150 khách.",
+            "Stage là sân khấu. Vấn đề là thiếu chỗ ngồi cho khách, còn mở rộng sân khấu chỉ tăng diện tích dành cho người trình bày."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0065",
+        "a": {
+          "id": "q-af37f28172298577",
+          "prompt": "Since the samples will arrive a week late, we must ___ the product demonstration by seven days.",
+          "options": [
+            "cancel",
+            "postpone",
+            "extend",
+            "repeat"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Cancel là hủy. “By seven days” cho biết lịch trình thay đổi đúng bảy ngày và buổi giới thiệu vẫn sẽ diễn ra.",
+            "Postpone là hoãn lại. Hàng mẫu đến trễ một tuần nên buổi giới thiệu sản phẩm phải lùi đúng bảy ngày.",
+            "Extend là kéo dài. Hàng mẫu chưa đến nên buổi giới thiệu phải chờ mới bắt đầu, chứ không kéo dài thêm một tuần.",
+            "Repeat là thực hiện lại. Hàng mẫu đến trễ làm thay đổi ngày tổ chức, còn câu không đề cập đến việc giới thiệu sản phẩm thêm lần nữa."
+          ]
+        },
+        "b": {
+          "id": "q-539b333d2016b594",
+          "prompt": "With half the directors still at the airport, the chair decided to ___ the start of today’s meeting by two hours.",
+          "options": [
+            "shorten",
+            "advance",
+            "confirm",
+            "postpone"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Shorten là rút ngắn thời lượng. “The start” chỉ thời điểm bắt đầu cuộc họp, còn thời lượng cuộc họp chưa được nêu.",
+            "Advance là đưa thời điểm bắt đầu lên sớm hơn. Nếu họp sớm hơn, các giám đốc còn ở sân bay càng khó đến kịp.",
+            "Confirm là xác nhận. “By two hours” cho biết giờ bắt đầu thay đổi bao nhiêu, trong khi xác nhận giờ họp chỉ nhằm chốt lại thông tin.",
+            "Postpone là hoãn lại. Một nửa số giám đốc còn ở sân bay nên chủ tọa quyết định lùi giờ bắt đầu cuộc họp hai tiếng."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0077",
+        "a": {
+          "id": "q-07243de7612cef8e",
+          "prompt": "To finish before the office closes at noon, please ___ the staff briefing from 2 p.m. to 10 a.m. on the same day.",
+          "options": [
+            "record",
+            "cancel",
+            "reschedule",
+            "extend"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Record là ghi âm hoặc ghi hình. Việc ghi lại buổi họp lúc 2 giờ chiều vẫn không giúp cả nhóm họp xong trước buổi trưa.",
+            "Cancel là hủy. Mốc 10 giờ sáng cho biết buổi họp vẫn diễn ra trong ngày hôm đó.",
+            "Reschedule là đổi lịch. Văn phòng đóng cửa lúc trưa nên cần chuyển buổi họp từ 2 giờ chiều lên 10 giờ sáng cùng ngày.",
+            "Extend là kéo dài. Cụm “from 2 p.m. to 10 a.m. on the same day” cho thấy giờ bắt đầu được chuyển lên sớm hơn."
+          ]
+        },
+        "b": {
+          "id": "q-d72cd8ee2ae6f3b0",
+          "prompt": "The client is leaving town on Wednesday, so could you ___ our Friday appointment for Monday of that same week?",
+          "options": [
+            "reschedule",
+            "keep",
+            "confirm",
+            "attend"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Reschedule là đổi lịch hẹn. Khách đi khỏi thành phố vào thứ Tư nên cần chuyển cuộc hẹn thứ Sáu lên thứ Hai cùng tuần.",
+            "Keep là giữ nguyên cuộc hẹn hoặc đến đúng hẹn. Giữ lịch thứ Sáu thì khách đã rời thành phố từ thứ Tư.",
+            "Confirm là xác nhận lịch đã định. Ngày đã hẹn là thứ Sáu, còn thứ Hai là ngày mới được đề xuất.",
+            "Attend là đến dự. Người hỏi cần đổi ngày hẹn để kịp gặp khách trước khi khách đi khỏi thành phố."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0086",
+        "a": {
+          "id": "q-af7f69bd1d49f2c7",
+          "prompt": "With just three days to go before the ___ trade show opens, exhibitors are putting the final touches on their booths.",
+          "options": [
+            "previous",
+            "canceled",
+            "ongoing",
+            "upcoming"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Previous là trước đó. Cụm “three days to go” cho biết còn ba ngày nữa hội chợ mới khai mạc.",
+            "Canceled là đã bị hủy. Các đơn vị trưng bày vẫn đang hoàn thiện gian hàng để kịp ngày khai mạc.",
+            "Ongoing là đang diễn ra. Hội chợ còn ba ngày nữa mới mở cửa đón khách.",
+            "Upcoming là sắp diễn ra. “Just three days to go” cho biết ngày khai mạc hội chợ đã đến gần."
+          ]
+        },
+        "b": {
+          "id": "q-396f2bc71a7daed4",
+          "prompt": "Our team will phone two suppliers tomorrow, and both ___ calls are already on my calendar.",
+          "options": [
+            "completed",
+            "upcoming",
+            "missed",
+            "incoming"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Completed là đã kết thúc. Cả hai cuộc gọi đều được lên lịch cho ngày mai.",
+            "Upcoming nghĩa là sắp diễn ra. “Will phone” và “tomorrow” cho biết nhóm sẽ gọi vào ngày mai. “Already on my calendar” cho biết hai cuộc gọi đã được ghi vào lịch.",
+            "Missed là đã bỏ lỡ. Hai cuộc gọi được lên lịch cho ngày mai nên chưa đến giờ thực hiện.",
+            "Incoming là gọi đến. “Our team will phone two suppliers” cho thấy nhóm chúng tôi chủ động gọi đi."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Vận chuyển",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0038",
+        "word": "shipment",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "lô hàng được gửi cùng một đợt",
+        "collocation": "track a shipment",
+        "exampleEn": "You can track the shipment of office chairs using the link in this email.",
+        "exampleVi": "Bạn có thể theo dõi lô ghế văn phòng qua đường dẫn trong email này.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0137",
+        "word": "recipient",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "người nhận thư hoặc hàng",
+        "collocation": "the intended recipient",
+        "exampleEn": "The intended recipient of this parcel now works at our Da Nang branch.",
+        "exampleVi": "Người nhận bưu kiện này hiện làm việc tại chi nhánh Đà Nẵng của chúng tôi.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0290",
+        "word": "defective",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "bị lỗi nên không hoạt động đúng cách",
+        "collocation": "a defective part",
+        "exampleEn": "A defective part caused the packing machine to stop every few minutes.",
+        "exampleVi": "Một linh kiện bị lỗi khiến máy đóng gói cứ vài phút lại dừng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0240",
+        "word": "verify",
+        "partOfSpeech": "động từ",
+        "meaningVi": "kiểm tra để xác nhận thông tin là chính xác",
+        "collocation": "verify the delivery address",
+        "exampleEn": "Please verify the delivery address before we print the shipping label.",
+        "exampleVi": "Vui lòng kiểm tra lại địa chỉ giao hàng trước khi chúng tôi in nhãn vận chuyển.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0971",
+        "word": "dispatch",
+        "partOfSpeech": "động từ",
+        "meaningVi": "gửi hàng đi",
+        "collocation": "dispatch your order",
+        "exampleEn": "We can dispatch your order today if we receive payment before noon.",
+        "exampleVi": "Chúng tôi có thể gửi hàng cho bạn ngay hôm nay nếu nhận được tiền thanh toán trước 12 giờ trưa.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0015",
+        "word": "goods",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "hàng hóa",
+        "collocation": "damaged goods",
+        "exampleEn": "Set any damaged goods aside and take a photo of each item.",
+        "exampleVi": "Hãy để riêng hàng hóa bị hư hỏng và chụp ảnh từng món.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0060",
+        "word": "inventory",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "lượng hàng tồn kho",
+        "collocation": "check inventory levels",
+        "exampleEn": "Please check inventory levels before ordering more packing tape.",
+        "exampleVi": "Vui lòng kiểm tra lượng hàng tồn kho trước khi đặt mua thêm băng keo đóng gói.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0131",
+        "word": "warehouse",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "nhà kho",
+        "collocation": "rent a warehouse",
+        "exampleEn": "We plan to rent a warehouse near the port to cut transport costs.",
+        "exampleVi": "Chúng tôi dự định thuê một nhà kho gần cảng để giảm chi phí vận chuyển.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0136",
+        "word": "inspection",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "việc kiểm tra hàng hóa",
+        "collocation": "a customs inspection",
+        "exampleEn": "The crates were released after a customs inspection.",
+        "exampleVi": "Các kiện hàng được thông quan sau khi hải quan kiểm tra.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0242",
+        "word": "courier",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "nhân viên chuyển phát",
+        "collocation": "book a courier",
+        "exampleEn": "Could you book a courier to pick up the signed contracts at noon?",
+        "exampleVi": "Bạn có thể hẹn nhân viên chuyển phát đến lấy các hợp đồng đã ký vào buổi trưa được không?",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0038",
+        "a": {
+          "id": "q-117d8f8a6601ad46",
+          "prompt": "The bookstore staff unloaded the latest ___ of textbooks from the truck and counted all 40 cartons.",
+          "options": [
+            "catalog",
+            "invoice",
+            "shipment",
+            "price list"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Catalog là danh mục giới thiệu sách. Nhân viên đang dỡ sách giáo khoa từ xe tải xuống và đếm số thùng.",
+            "Invoice là hóa đơn ghi số tiền cần thanh toán. Thứ được dỡ xuống và đếm theo thùng là sách.",
+            "Shipment là lô hàng. Động tác dỡ hàng từ xe tải và đếm 40 thùng cho thấy cả lô sách vừa đến.",
+            "Price list là bảng giá. Nhân viên đang đếm số thùng sách vừa nhận, còn bảng giá cho biết mỗi cuốn sách có giá bao nhiêu."
+          ]
+        },
+        "b": {
+          "id": "q-19746806b6add08b",
+          "prompt": "To save on freight costs, the factory combined parts for three separate orders into a single ___ bound for Manila.",
+          "options": [
+            "contract",
+            "shipment",
+            "payment",
+            "estimate"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Contract là hợp đồng quy định các điều khoản mua bán. Thứ được gộp lại để gửi đến Manila là linh kiện của ba đơn hàng.",
+            "Shipment là lô hàng. Gộp linh kiện của ba đơn vào cùng một lô gửi đi giúp giảm cước vận chuyển.",
+            "Payment là khoản thanh toán. Để giảm cước vận chuyển, nhà máy cần gửi chung các linh kiện. Gộp tiền thanh toán không làm giảm số chuyến hàng.",
+            "Estimate là bản dự toán. Cụm “bound for Manila” chỉ nơi lô linh kiện sẽ được chuyển đến."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0137",
+        "a": {
+          "id": "q-73b8e4bad73011e2",
+          "prompt": "Only the person named in the “Deliver to” box may sign for the parcel, so the driver asked to speak to the ___.",
+          "options": [
+            "recipient",
+            "sender",
+            "manufacturer",
+            "carrier"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Recipient là người nhận. Tên người có quyền ký nhận bưu kiện nằm trong ô “Deliver to” trên nhãn.",
+            "Sender là người gửi. Tên người gửi thường nằm ở mục “From”, còn tài xế cần gặp người ghi ở mục “Deliver to”.",
+            "Manufacturer là nhà sản xuất. Quyền ký nhận ở đây phụ thuộc vào tên ghi trên nhãn giao hàng, bất kể ai sản xuất món hàng.",
+            "Carrier là đơn vị vận chuyển. Tài xế đại diện cho đơn vị này và đang tìm người có quyền ký nhận."
+          ]
+        },
+        "b": {
+          "id": "q-e198ed92501553bf",
+          "prompt": "For each gift basket, the florist prints the sender’s name on the card and the name and address of the ___ on the delivery label.",
+          "options": [
+            "grower",
+            "packer",
+            "driver",
+            "recipient"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Grower là người trồng hoa. Nhãn giao quà phải cho tài xế biết cần giao giỏ quà cho ai.",
+            "Packer là người đóng gói. Địa chỉ của người gói quà không cho biết nơi cần giao quà.",
+            "Driver là tài xế. Người này dựa vào địa chỉ trên nhãn để tìm nơi giao quà.",
+            "Recipient là người nhận. Thiệp ghi tên người gửi, còn nhãn giao hàng ghi tên và địa chỉ người nhận quà."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0290",
+        "a": {
+          "id": "q-2993f85c37e0ed22",
+          "prompt": "The supplier classified all ten lamps as ___ after tests showed that none would turn on, even with new bulbs.",
+          "options": [
+            "portable",
+            "adjustable",
+            "rechargeable",
+            "defective"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Portable nghĩa là dễ mang theo. Phép thử nhằm xem đèn có sáng khi lắp bóng mới hay không.",
+            "Adjustable nghĩa là điều chỉnh được, chẳng hạn điều chỉnh góc chiếu. Vấn đề ở đây là không bật được đèn.",
+            "Rechargeable nghĩa là có thể sạc lại. Kết quả thử đèn với bóng mới không cho biết đèn có dùng pin sạc hay không.",
+            "Defective nghĩa là bị lỗi. Cả mười chiếc đèn đều không sáng ngay cả khi đã lắp bóng mới."
+          ]
+        },
+        "b": {
+          "id": "q-136e4811e9e98215",
+          "prompt": "The café returned a dozen bottles to the supplier because the caps were ___ and leaked even when tightly closed.",
+          "options": [
+            "defective",
+            "fragile",
+            "recyclable",
+            "removable"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Defective nghĩa là bị lỗi. Dù nắp đã đóng chặt, chất lỏng vẫn rò ra nên quán trả lại 12 chai cho nhà cung cấp.",
+            "Fragile nghĩa là dễ vỡ. Chai bị rò dù nắp đã đóng chặt. Không có chi tiết nào cho thấy nắp dễ vỡ.",
+            "Recyclable nghĩa là có thể tái chế. Khả năng tái chế của nắp chai không giải thích được hiện tượng rò rỉ.",
+            "Removable nghĩa là tháo ra được. Chai bị rò ngay cả khi nắp đã đóng chặt."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0240",
+        "a": {
+          "id": "q-a8dd7415aa061048",
+          "prompt": "Before handing over the parcel, the clerk compared the customer’s face with the photo on her ID to ___ her identity.",
+          "options": [
+            "record",
+            "change",
+            "conceal",
+            "verify"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Record là ghi lại thông tin. Nhân viên đối chiếu khuôn mặt khách với ảnh trên giấy tờ, không có thao tác ghi chép.",
+            "Change là thay đổi. So sánh khuôn mặt với ảnh chỉ giúp kiểm tra danh tính hiện có của khách.",
+            "Conceal là che giấu. Việc đối chiếu ảnh giúp nhân viên xác định người đang nhận bưu kiện là ai.",
+            "Verify someone’s identity là xác minh danh tính. Nhân viên đối chiếu khuôn mặt khách với ảnh trên giấy tờ trước khi giao hàng."
+          ]
+        },
+        "b": {
+          "id": "q-ade4d6a81a841901",
+          "prompt": "The clerk weighed the sealed crate a second time to ___ the weight listed on the shipping form.",
+          "options": [
+            "estimate",
+            "reduce",
+            "verify",
+            "limit"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Estimate là ước tính. Nhân viên cân lại để có số đo thực tế đối chiếu với con số ghi trên phiếu.",
+            "Reduce là giảm. Đặt nguyên kiện hàng còn niêm phong lên cân không làm cho kiện hàng nhẹ đi.",
+            "Verify là kiểm tra để xác nhận. Nhân viên cân lại kiện hàng để xem trọng lượng ghi trên phiếu vận chuyển có chính xác hay không.",
+            "Limit là giới hạn. Cân lại kiện hàng giúp kiểm tra số liệu đã ghi, còn giới hạn trọng lượng là quy định về mức tối đa được phép gửi."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0971",
+        "a": {
+          "id": "q-d9a9941a1850c1f3",
+          "prompt": "As soon as the brochures come off the press, the print shop will ___ them to our booth by express courier.",
+          "options": [
+            "display",
+            "dispatch",
+            "attach",
+            "collect"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Display là trưng bày. Cụm “by express courier” cho biết nhà in dùng dịch vụ chuyển phát nhanh để chuyển tờ gấp đến gian hàng.",
+            "Dispatch là gửi đi. Tờ gấp vừa in xong sẽ được gửi bằng dịch vụ chuyển phát nhanh đến gian hàng.",
+            "Attach là đính hoặc gắn vào. Dịch vụ chuyển phát nhanh đưa tờ gấp đến gian hàng, còn việc gắn chúng lên gian hàng là thao tác khác.",
+            "Collect là đến lấy hàng. Nếu nhà in đến lấy tờ gấp ở gian hàng thì dùng “collect them from our booth”. Ở đây gian hàng là điểm đến."
+          ]
+        },
+        "b": {
+          "id": "q-a83294ebb287ccce",
+          "prompt": "Once the export documents are ready, our supplier in Brazil can ___ the first batch of coffee beans to our plant in Canada.",
+          "options": [
+            "receive",
+            "store",
+            "dispatch",
+            "unload"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Receive là nhận hàng. Nhà cung cấp ở đầu gửi, còn nhà máy tại Canada là nơi lô cà phê sẽ đến.",
+            "Store là lưu kho. Cụm “to our plant in Canada” chỉ điểm đến của lô hàng sắp rời Brazil.",
+            "Dispatch nghĩa là gửi đi. Khi đủ giấy tờ xuất khẩu, nhà cung cấp có thể gửi lô cà phê từ Brazil đến nhà máy ở Canada.",
+            "Unload là dỡ hàng khỏi phương tiện. Câu nêu cả nơi xuất phát và nơi đến của lô hàng sắp được gửi đi."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Công tác",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0076",
+        "word": "depart",
+        "partOfSpeech": "động từ",
+        "meaningVi": "khởi hành",
+        "collocation": "depart from the station",
+        "exampleEn": "The last train to the capital will depart from this station at nine tonight.",
+        "exampleVi": "Chuyến tàu cuối cùng đi thủ đô sẽ khởi hành từ ga này lúc chín giờ tối nay.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0037",
+        "word": "luggage",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "hành lý mang theo trong chuyến đi",
+        "collocation": "store your luggage",
+        "exampleEn": "The hotel can store your luggage while you attend the afternoon workshop.",
+        "exampleVi": "Khách sạn có thể giữ hành lý cho bạn trong lúc bạn dự hội thảo vào buổi chiều.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0080",
+        "word": "upgrade",
+        "partOfSpeech": "động từ",
+        "meaningVi": "nâng hạng dịch vụ",
+        "collocation": "upgrade a ticket",
+        "exampleEn": "Can I use my miles to upgrade my ticket from economy to business class?",
+        "exampleVi": "Tôi có thể dùng số dặm bay tích lũy để nâng hạng vé từ phổ thông lên thương gia được không?",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0146",
+        "word": "itinerary",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "lịch trình chi tiết của chuyến đi",
+        "collocation": "a copy of the itinerary",
+        "exampleEn": "Keep a copy of the itinerary on your phone in case you lose the printed version.",
+        "exampleVi": "Hãy lưu một bản lịch trình chuyến đi trên điện thoại phòng khi bạn làm mất bản in.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0129",
+        "word": "shortly",
+        "partOfSpeech": "trạng từ",
+        "meaningVi": "trong ít phút nữa",
+        "collocation": "begin shortly",
+        "exampleEn": "Boarding will begin shortly, so please have your boarding pass ready.",
+        "exampleVi": "Chỉ ít phút nữa chúng tôi sẽ mời quý khách lên máy bay. Xin quý khách chuẩn bị sẵn thẻ lên máy bay.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0005",
+        "word": "airport",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "sân bay",
+        "collocation": "an international airport",
+        "exampleEn": "The client’s office is a ten-minute drive from the international airport.",
+        "exampleVi": "Văn phòng của khách hàng cách sân bay quốc tế mười phút đi ô tô.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0032",
+        "word": "fare",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "giá vé đi lại",
+        "collocation": "a one-way fare",
+        "exampleEn": "The one-way fare to the exhibition center is five dollars.",
+        "exampleVi": "Giá vé một chiều đến trung tâm triển lãm là năm đô la.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0063",
+        "word": "destination",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "điểm đến của chuyến đi",
+        "collocation": "final destination",
+        "exampleEn": "Our final destination is Osaka, but we have to change trains in Kyoto.",
+        "exampleVi": "Điểm đến cuối cùng của chúng tôi là Osaka, nhưng chúng tôi phải đổi tàu ở Kyoto.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0084",
+        "word": "passport",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "hộ chiếu",
+        "collocation": "renew a passport",
+        "exampleEn": "Linh needs to renew her passport before her business trip to Seoul.",
+        "exampleVi": "Linh cần làm lại hộ chiếu trước chuyến công tác tại Seoul.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0034",
+        "word": "traveler",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "người đi xa",
+        "collocation": "a business traveler",
+        "exampleEn": "As a frequent business traveler, Mr. Lam prefers hotels with a laundry service.",
+        "exampleVi": "Vì thường xuyên đi công tác, ông Lâm thích ở những khách sạn có dịch vụ giặt là.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0076",
+        "a": {
+          "id": "q-660b92aae865e793",
+          "prompt": "The airport bus will ___ from the hotel at six and reach Terminal 2 about half an hour later.",
+          "options": [
+            "depart",
+            "remain",
+            "park",
+            "arrive"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Depart from the hotel nghĩa là khởi hành từ khách sạn. Xe rời khách sạn lúc sáu giờ rồi đến nhà ga số 2 khoảng nửa giờ sau.",
+            "Remain là ở lại. Xe bắt đầu hành trình từ khách sạn lúc sáu giờ để đến sân bay.",
+            "Park là đỗ xe. Để nói xe đỗ ở khách sạn, ta dùng “park at the hotel”. Cụm “from the hotel” chỉ điểm xuất phát.",
+            "Arrive là đến nơi. Khách sạn là điểm xuất phát, còn nhà ga số 2 là nơi xe đến sau nửa giờ."
+          ]
+        },
+        "b": {
+          "id": "q-b23727a8d897ae76",
+          "prompt": "Now that all the delegates are aboard and the crew has untied the ropes, the ferry is ready to ___ for the island.",
+          "options": [
+            "dock",
+            "board",
+            "depart",
+            "land"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Dock là cập bến. Việc tháo dây neo báo hiệu phà sắp rời bến.",
+            "Board là lên tàu hoặc phà. Các đại biểu đã lên phà và chủ ngữ ở đây là chiếc phà.",
+            "Depart for the island là khởi hành đi đảo. Các đại biểu đã lên phà và dây neo đã được tháo nên phà có thể rời bến.",
+            "Land là hạ cánh hoặc lên bờ. Phà vừa tháo dây neo để bắt đầu hành trình ra đảo."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0037",
+        "a": {
+          "id": "q-391c97002038f43c",
+          "prompt": "After her flight, the sales manager went to carousel 4 to collect her checked ___, including two large suitcases.",
+          "options": [
+            "mail",
+            "luggage",
+            "clothing",
+            "paperwork"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Mail là thư từ, bưu phẩm. Hai chiếc va li của hành khách được trả tại băng chuyền sau chuyến bay.",
+            "Checked luggage là hành lý ký gửi. Hai chiếc va li được chuyển ra băng chuyền số 4 để hành khách đến nhận.",
+            "Clothing là quần áo. Hai chiếc va li được tính vào số đồ ký gửi, dù chúng đựng quần áo hay vật dụng khác.",
+            "Paperwork là giấy tờ cần làm thủ tục. Hai chiếc va li đang chờ được nhận ở băng chuyền là đồ ký gửi của hành khách."
+          ]
+        },
+        "b": {
+          "id": "q-6023d28e37de4081",
+          "prompt": "Before the conference bus leaves, please attach a name tag to each piece of ___, including small travel bags.",
+          "options": [
+            "clothing",
+            "furniture",
+            "equipment",
+            "luggage"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Clothing là quần áo. Thẻ tên được gắn lên cả túi du lịch, dù bên trong túi có đựng quần áo hay không.",
+            "Furniture là đồ nội thất. Túi du lịch nhỏ cũng phải gắn thẻ tên nên câu đang nói đến đồ hành khách mang theo.",
+            "Equipment là thiết bị. Cụm “including small travel bags” cho thấy yêu cầu gắn thẻ áp dụng cho cả túi cá nhân của hành khách.",
+            "A piece of luggage là một kiện hành lý. Người đi dự hội nghị cần gắn thẻ tên lên từng kiện, kể cả túi du lịch nhỏ."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0080",
+        "a": {
+          "id": "q-cfa8c4d8425ed097",
+          "prompt": "For an extra $30 per night, the hotel can ___ you from a standard room to a suite.",
+          "options": [
+            "book",
+            "charge",
+            "downgrade",
+            "upgrade"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Book là đặt chỗ cho khách. Khi đặt phòng cho khách, ta có thể nói “book you into a room”. Ở đây khách đã có phòng tiêu chuẩn.",
+            "Charge là tính phí. Sau “charge you” thường là số tiền hoặc “for” kèm dịch vụ tính phí. Cụm “from a standard room to a suite” diễn tả sự thay đổi hạng phòng.",
+            "Downgrade là hạ hạng. Chuyển từ phòng tiêu chuẩn lên phòng suite và trả thêm tiền là đổi lên hạng cao hơn.",
+            "Upgrade là nâng hạng. Với 30 đô la phụ thu mỗi đêm, khách có thể đổi từ phòng tiêu chuẩn lên phòng suite."
+          ]
+        },
+        "b": {
+          "id": "q-4e76e09b5fe55748",
+          "prompt": "Passengers with standard tickets who want a better seat can pay the difference to ___ to first class on this train.",
+          "options": [
+            "renew",
+            "upgrade",
+            "apply",
+            "connect"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Renew là gia hạn. Khách muốn có chỗ ngồi tốt hơn trên chuyến tàu này, không cần kéo dài thời hạn của vé.",
+            "Upgrade to first class là nâng lên hạng nhất. Hành khách trả phần chênh lệch để chuyển từ ghế tiêu chuẩn lên hạng cao hơn.",
+            "Apply thường đi với “for” khi nói đến việc nộp đơn xin một dịch vụ. Ở đây hành khách chỉ cần trả phần chênh lệch để đổi hạng.",
+            "Connect thường chỉ việc chuyển sang chuyến tàu khác. “First class” là hạng chỗ ngồi trên tàu."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0146",
+        "a": {
+          "id": "q-07b121081a8fbc91",
+          "prompt": "The travel agent emailed us a detailed ___ listing our flights, hotel stays, and client visits in the order planned for the week.",
+          "options": [
+            "brochure",
+            "directory",
+            "itinerary",
+            "map"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Brochure là tập tài liệu giới thiệu dịch vụ hoặc điểm đến. Danh sách này ghi rõ từng chuyến bay và cuộc hẹn riêng với khách hàng theo thứ tự trong tuần.",
+            "Directory là danh bạ dùng để tra cứu thông tin liên hệ. Các mục ở đây được sắp theo trình tự của chuyến đi.",
+            "Itinerary là lịch trình chuyến đi. Các chuyến bay, thời gian ở khách sạn và buổi gặp khách hàng đều được xếp theo thứ tự trong tuần.",
+            "Map là bản đồ giúp xác định vị trí. Người nhận cần biết trình tự các chuyến bay, thời gian lưu trú và các cuộc hẹn."
+          ]
+        },
+        "b": {
+          "id": "q-16b640de93ea26bb",
+          "prompt": "Before leaving for her business trip, Ms. Park added a two-day stop in Busan and updated her ___ to show the planned arrival and departure dates for each city.",
+          "options": [
+            "itinerary",
+            "expense report",
+            "passport",
+            "boarding pass"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Itinerary là lịch trình chuyến đi. Sau khi thêm chặng dừng hai ngày ở Busan, bà Park cập nhật ngày dự kiến đến và rời từng thành phố.",
+            "Expense report là báo cáo chi phí. Bà Park đang lên kế hoạch cho ngày đến và ngày đi tại từng thành phố trước khi khởi hành.",
+            "Passport là hộ chiếu dùng khi xuất nhập cảnh. Việc thêm điểm dừng không làm thay đổi thông tin cá nhân trên hộ chiếu.",
+            "Boarding pass là thẻ lên máy bay cho một chuyến bay cụ thể. Bà Park cần cập nhật lịch trình cho tất cả các thành phố trong chuyến đi."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0129",
+        "a": {
+          "id": "q-41a28a024030bbb8",
+          "prompt": "Your driver is only one block away and will be here ___ to take you to a meeting that starts in 20 minutes.",
+          "options": [
+            "shortly",
+            "hourly",
+            "instead",
+            "tomorrow"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Shortly nghĩa là chỉ ít phút nữa. Tài xế chỉ còn cách một dãy nhà và cuộc họp sẽ bắt đầu sau 20 phút.",
+            "Hourly nghĩa là mỗi giờ một lần. Đây là một lượt đón cụ thể để khách kịp dự cuộc họp.",
+            "Instead nghĩa là thay vào đó. Câu không đề cập đến việc đổi người đón hay thay đổi kế hoạch đi họp.",
+            "Tomorrow nghĩa là ngày mai. Cuộc họp sẽ bắt đầu sau 20 phút nên khách cần xe ngay lúc này."
+          ]
+        },
+        "b": {
+          "id": "q-3823948f4482b8b9",
+          "prompt": "Our train is now entering the station and will come to a complete stop ___, so please stay seated for another minute.",
+          "options": [
+            "elsewhere",
+            "shortly",
+            "indefinitely",
+            "repeatedly"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Elsewhere nghĩa là ở một nơi khác. Tàu đang vào chính nhà ga này và hành khách chỉ cần ngồi thêm một phút.",
+            "Shortly nghĩa là sắp, chỉ ít phút nữa. Tàu đang vào ga và hành khách được nhắc ngồi thêm một phút.",
+            "Indefinitely nghĩa là trong thời gian chưa xác định. Chỗ trống cần cho biết khi nào tàu sẽ dừng hẳn. Lời nhắc ngồi thêm một phút cho thấy tàu sắp dừng.",
+            "Repeatedly nghĩa là nhiều lần. Thông báo nói về một lần dừng tàu khi vào ga."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "title": "Khách sạn",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0007",
+        "word": "reservation",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "việc đặt chỗ trước, chẳng hạn đặt phòng hoặc đặt bàn",
+        "collocation": "change a reservation",
+        "exampleEn": "I called the hotel to change my reservation from one night to two.",
+        "exampleVi": "Tôi gọi cho khách sạn để đổi thời gian đặt phòng từ một đêm thành hai đêm.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0204",
+        "word": "shuttle",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "xe đưa đón chạy thường xuyên giữa các địa điểm cố định",
+        "collocation": "take the airport shuttle",
+        "exampleEn": "The first airport shuttle leaves the hotel at 5 a.m.",
+        "exampleVi": "Chuyến xe đưa đón đầu tiên ra sân bay khởi hành từ khách sạn lúc 5 giờ sáng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0054",
+        "word": "convenient",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "thuận tiện, giúp tiết kiệm thời gian hoặc công sức",
+        "collocation": "a convenient way to check in",
+        "exampleEn": "The hotel app offers a convenient way to check in without waiting in line.",
+        "exampleVi": "Ứng dụng của khách sạn giúp khách làm thủ tục nhận phòng thuận tiện mà không phải xếp hàng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0229",
+        "word": "availability",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "tình trạng còn chỗ để đặt",
+        "collocation": "check room availability",
+        "exampleEn": "Enter your travel dates to check room availability at both hotels.",
+        "exampleVi": "Hãy nhập ngày đi và ngày về để kiểm tra xem hai khách sạn còn phòng trống hay không.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0231",
+        "word": "complimentary",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "được cung cấp kèm theo mà không tính thêm phí",
+        "collocation": "complimentary breakfast",
+        "exampleEn": "Our room rate includes a complimentary breakfast for two.",
+        "exampleVi": "Giá phòng của chúng tôi đã bao gồm bữa sáng miễn phí cho hai người.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0024",
+        "word": "lobby",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "sảnh chính ngay bên trong lối vào khách sạn",
+        "collocation": "in the hotel lobby",
+        "exampleEn": "The tour guide will meet our group by the fountain in the hotel lobby.",
+        "exampleVi": "Hướng dẫn viên sẽ đón đoàn chúng tôi bên đài phun nước ở sảnh khách sạn.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0261",
+        "word": "suite",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "phòng khách sạn có khu tiếp khách và phòng ngủ riêng biệt",
+        "collocation": "a two-bedroom suite",
+        "exampleEn": "The family booked a two-bedroom suite with a view of the river.",
+        "exampleVi": "Gia đình đó đặt một phòng suite hướng sông có hai phòng ngủ.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0052",
+        "word": "attendant",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "nhân viên phục vụ khách tại một khu vực cụ thể",
+        "collocation": "a pool attendant",
+        "exampleEn": "Ask the pool attendant for a clean towel.",
+        "exampleVi": "Hãy xin nhân viên phục vụ ở hồ bơi một chiếc khăn sạch.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0174",
+        "word": "overnight",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "kéo dài qua đêm",
+        "collocation": "an overnight stay",
+        "exampleEn": "The airline arranged an overnight stay at a nearby hotel for the crew.",
+        "exampleVi": "Hãng hàng không bố trí cho tổ bay nghỉ qua đêm tại một khách sạn gần đó.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0046",
+        "word": "reception",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "quầy lễ tân nơi khách được đón tiếp và hỗ trợ",
+        "collocation": "at reception",
+        "exampleEn": "Please leave your room key at reception when you check out.",
+        "exampleVi": "Khi trả phòng, quý khách vui lòng gửi lại chìa khóa phòng tại quầy lễ tân.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0007",
+        "a": {
+          "id": "q-4c4706da98c51f84",
+          "prompt": "Please make a lunch ___ for six at the hotel restaurant so the staff will hold a table under our company name.",
+          "options": [
+            "menu",
+            "payment",
+            "delivery",
+            "reservation"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Menu là thực đơn. Soạn thực đơn cho sáu người chưa giúp công ty giữ được bàn ở nhà hàng.",
+            "Payment là khoản thanh toán. “Hold a table under our company name” cho biết mục đích là đặt bàn trước dưới tên công ty.",
+            "Delivery là việc giao hàng. Việc nhờ giữ bàn cho biết nhóm sáu người sẽ đến ăn tại nhà hàng.",
+            "Make a lunch reservation là đặt bàn ăn trưa trước. Nhà hàng sẽ giữ bàn cho sáu người dưới tên công ty."
+          ]
+        },
+        "b": {
+          "id": "q-bde9ed6e48a2a0ec",
+          "prompt": "When the workshop moved online, Linh canceled her ___ for the hotel’s training room so another group could book it.",
+          "options": [
+            "subscription",
+            "reservation",
+            "delivery",
+            "tour"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Subscription là gói đăng ký sử dụng dịch vụ định kỳ. Linh cần trả lại khung giờ đã đặt cho một buổi tập huấn.",
+            "Reservation ở đây là lượt đặt phòng tập huấn. Hủy lượt đặt này thì nhóm khác mới có thể đặt phòng vào giờ đó.",
+            "Delivery là việc giao hàng. Hủy chuyến giao hàng đến khách sạn không giúp nhóm khác đặt được phòng tập huấn.",
+            "Tour là chuyến tham quan. Linh đã giữ phòng để tổ chức buổi tập huấn và nay chuyển sang hình thức trực tuyến."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0204",
+        "a": {
+          "id": "q-b81383d5dab5ea70",
+          "prompt": "During the trade fair, the hotel will run a ___ every 20 minutes to take guests to the exhibition hall and back.",
+          "options": [
+            "shuttle",
+            "tour",
+            "workshop",
+            "promotion"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Run a shuttle là bố trí xe đưa đón. Cứ 20 phút lại có một chuyến chở khách qua lại giữa khách sạn và nhà triển lãm.",
+            "Tour là chuyến tham quan. Mục đích của các chuyến đi đều đặn ở đây là đưa khách đến hội chợ rồi đón về.",
+            "Workshop là buổi tập huấn. Khách cần phương tiện di chuyển giữa hai địa điểm trong thời gian diễn ra hội chợ.",
+            "Promotion là chương trình khuyến mãi. “Every 20 minutes” ở đây là khoảng cách giữa các chuyến đưa đón khách."
+          ]
+        },
+        "b": {
+          "id": "q-548dec6b633d2892",
+          "prompt": "Hotel employees who park in the remote lot can board the staff ___ at the bus stop for a ride to the main building.",
+          "options": [
+            "discount",
+            "pass",
+            "shuttle",
+            "platform"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Discount là khoản giảm giá, chẳng hạn giảm giá vé cho nhân viên. Sau “board” cần tên phương tiện mà nhân viên lên để về tòa nhà chính.",
+            "Pass là thẻ đi xe. Nhân viên có thể dùng thẻ khi lên xe, còn sau “board” cần tên phương tiện họ bước lên.",
+            "Staff shuttle là xe đưa đón nhân viên. Điểm đón ở trạm xe buýt và điểm đến là tòa nhà chính.",
+            "Platform là sân ga hoặc khu vực đứng chờ. Nhân viên đang ở điểm chờ và cần lên xe để đi tiếp."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0054",
+        "a": {
+          "id": "q-6b4fbfdf8d59de6d",
+          "prompt": "The hotel is especially ___ for conference speakers because they can walk to the lecture hall in two minutes.",
+          "options": [
+            "spacious",
+            "affordable",
+            "convenient",
+            "quiet"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Spacious nghĩa là rộng rãi. Thời gian đi bộ hai phút cho biết khoảng cách đến hội trường, còn diện tích khách sạn chưa được nêu.",
+            "Affordable nghĩa là vừa túi tiền. Quãng đường ngắn đến hội trường không cho biết giá phòng có phù hợp với ngân sách hay không.",
+            "Convenient nghĩa là thuận tiện. Diễn giả chỉ mất hai phút đi bộ từ khách sạn đến nơi trình bày.",
+            "Quiet nghĩa là yên tĩnh. Việc ở gần hội trường giúp diễn giả tiết kiệm thời gian đi lại, nhưng chưa nói lên mức độ tiếng ồn."
+          ]
+        },
+        "b": {
+          "id": "q-c2e5df819686d26d",
+          "prompt": "Since you have two meetings this afternoon, please tell the hotel driver which pickup time would be most ___ for you.",
+          "options": [
+            "punctual",
+            "frequent",
+            "flexible",
+            "convenient"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Punctual nghĩa là đúng giờ. Tài xế có thể đến đúng giờ sau khi hai bên đã chọn được giờ đón.",
+            "Frequent nghĩa là thường xuyên. Khách cần báo cho tài xế giờ đón phù hợp với lịch họp. Câu không đề cập đến tần suất đưa đón.",
+            "Flexible nghĩa là có thể điều chỉnh. Câu hỏi yêu cầu chọn một giờ đón cụ thể phù hợp với lịch của khách.",
+            "A convenient time là thời điểm thuận tiện. Tài xế cần biết giờ đón nào phù hợp nhất với lịch họp của khách."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0229",
+        "a": {
+          "id": "q-b93a823ee4b31d7d",
+          "prompt": "Before booking the ballroom for our company dinner, check its ___ to see which Saturdays are still open.",
+          "options": [
+            "location",
+            "layout",
+            "capacity",
+            "availability"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Location là vị trí của phòng tiệc. Công ty đã chọn phòng và cần tìm ngày thứ Bảy còn trống lịch.",
+            "Layout là cách bố trí phòng tiệc. Sơ đồ bàn ghế không cho biết thứ Bảy nào phòng còn trống.",
+            "Capacity là sức chứa của phòng tiệc. Công ty đang hỏi ngày nào còn trống, còn số khách tối đa chưa được đề cập.",
+            "Availability là tình trạng còn chỗ để đặt. “Which Saturdays are still open” cho biết công ty cần tìm ngày chưa có ai đặt phòng tiệc."
+          ]
+        },
+        "b": {
+          "id": "q-f41db39133326c16",
+          "prompt": "Seats on the hotel’s boat tour are subject to ___, so guests who sign up late may have to wait for a cancellation.",
+          "options": [
+            "availability",
+            "inspection",
+            "approval",
+            "payment"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Subject to availability nghĩa là tùy vào số chỗ còn trống. Khi hết chỗ, khách đăng ký muộn phải chờ người khác hủy.",
+            "Inspection là việc kiểm tra, chẳng hạn kiểm tra ghế trên tàu. Việc chờ người khác hủy cho thấy vấn đề là số chỗ còn lại.",
+            "Approval là sự chấp thuận. Khách cần chờ một chỗ trống do có người hủy, còn câu không nêu thủ tục xin phép.",
+            "Payment là việc thanh toán. Dù sẵn sàng trả tiền, khách đăng ký muộn vẫn có thể phải chờ người khác hủy chỗ."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0231",
+        "a": {
+          "id": "q-d272eaa7d1d1630a",
+          "prompt": "Parking normally costs $15 a day, but it is ___ for hotel guests, who pay nothing to use the garage.",
+          "options": [
+            "discounted",
+            "complimentary",
+            "refundable",
+            "prepaid"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Discounted nghĩa là được giảm giá. “Pay nothing” cho biết khách được miễn toàn bộ phí đỗ xe.",
+            "Complimentary nghĩa là được cung cấp miễn phí kèm theo dịch vụ. Khách lưu trú được miễn mức phí đỗ xe 15 đô la mỗi ngày.",
+            "Refundable nghĩa là có thể được hoàn tiền. Khách không phải nộp phí đỗ xe nên cũng không có khoản phí nào cần hoàn.",
+            "Prepaid nghĩa là đã trả tiền trước. “Pay nothing” cho biết khách được miễn phí đỗ xe chứ không phải đã nộp phí từ trước."
+          ]
+        },
+        "b": {
+          "id": "q-0d808084aa13b3a7",
+          "prompt": "Only additional bottles of water appear on the bill because the first two bottles in each hotel room are ___.",
+          "options": [
+            "returnable",
+            "refillable",
+            "complimentary",
+            "discounted"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Returnable nghĩa là có thể trả lại. Việc trả vỏ chai không giải thích được vì sao hai chai đầu tiên không bị tính tiền.",
+            "Refillable nghĩa là có thể châm thêm nước vào chai. Khả năng dùng lại chai chưa cho biết khách có phải trả tiền nước hay không.",
+            "Complimentary nghĩa là được tặng kèm miễn phí. Hóa đơn chỉ tính tiền những chai nước khách lấy thêm ngoài hai chai đầu tiên.",
+            "Discounted nghĩa là được giảm giá, chưa cho biết mức giảm. Hóa đơn chỉ tính tiền các chai lấy thêm nên complimentary diễn đạt chính xác việc hai chai đầu được miễn phí."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "title": "Bảo trì văn phòng",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0139",
+        "word": "inspect",
+        "partOfSpeech": "động từ",
+        "meaningVi": "kiểm tra kỹ để phát hiện hư hỏng hoặc sai sót",
+        "collocation": "inspect the roof for damage",
+        "exampleEn": "After each storm, the maintenance team will inspect the roof for damage.",
+        "exampleVi": "Sau mỗi trận bão, đội bảo trì sẽ kiểm tra kỹ mái nhà xem có chỗ nào bị hư hại không.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0082",
+        "word": "replacement",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "vật dùng để thay cho một vật đã hỏng hoặc không còn dùng được",
+        "collocation": "order a replacement",
+        "exampleEn": "The copier tray cracked, so we had to order a replacement.",
+        "exampleVi": "Khay giấy của máy photocopy bị nứt nên chúng tôi phải đặt mua khay mới để thay.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0098",
+        "word": "electrical",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "liên quan đến điện",
+        "collocation": "the electrical system",
+        "exampleEn": "The contractor upgraded the electrical system to support the new air conditioners.",
+        "exampleVi": "Nhà thầu đã nâng cấp hệ thống điện để đủ tải cho các máy điều hòa mới.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0497",
+        "word": "faulty",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "bị lỗi nên không hoạt động đúng cách",
+        "collocation": "a faulty switch",
+        "exampleEn": "A faulty switch made it impossible to turn off the lights in the meeting room.",
+        "exampleVi": "Công tắc bị hỏng khiến chúng tôi không thể tắt đèn trong phòng họp.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0429",
+        "word": "temporarily",
+        "partOfSpeech": "trạng từ",
+        "meaningVi": "tạm thời, trong một khoảng thời gian có hạn",
+        "collocation": "temporarily out of service",
+        "exampleEn": "The freight elevator is temporarily out of service for repairs.",
+        "exampleVi": "Thang máy chở hàng tạm ngừng hoạt động để sửa chữa.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0030",
+        "word": "technician",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "kỹ thuật viên bảo dưỡng và sửa chữa thiết bị",
+        "collocation": "a service technician",
+        "exampleEn": "A service technician cleaned the air filters in all six offices.",
+        "exampleVi": "Kỹ thuật viên bảo trì đã vệ sinh các tấm lọc không khí trong cả sáu phòng làm việc.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0124",
+        "word": "renovate",
+        "partOfSpeech": "động từ",
+        "meaningVi": "sửa sang để cải thiện tình trạng của một công trình",
+        "collocation": "renovate the office",
+        "exampleEn": "We plan to renovate the office by replacing the worn carpet and repainting the walls.",
+        "exampleVi": "Chúng tôi dự định sửa sang văn phòng bằng cách thay tấm thảm đã sờn và sơn lại tường.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0227",
+        "word": "installation",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "việc lắp đặt thiết bị để đưa vào sử dụng",
+        "collocation": "installation costs",
+        "exampleEn": "The supplier’s quote covers both delivery and installation costs.",
+        "exampleVi": "Báo giá của nhà cung cấp đã bao gồm chi phí giao hàng và lắp đặt.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0188",
+        "word": "contractor",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "nhà thầu nhận thi công theo hợp đồng",
+        "collocation": "hire a contractor",
+        "exampleEn": "We need to hire a contractor to repair the steps at the main entrance.",
+        "exampleVi": "Chúng tôi cần thuê nhà thầu sửa các bậc thềm ở lối vào chính.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0249",
+        "word": "machinery",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "máy móc dùng để thực hiện một công việc",
+        "collocation": "heavy machinery",
+        "exampleEn": "The crew used heavy machinery to remove the old concrete floor.",
+        "exampleVi": "Đội thi công dùng máy móc hạng nặng để phá dỡ nền bê tông cũ.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0139",
+        "a": {
+          "id": "q-a850ec37282a08aa",
+          "prompt": "Before deciding which chairs need repairs, please ___ each one for loose screws and cracks in the frame.",
+          "options": [
+            "assemble",
+            "inspect",
+            "replace",
+            "polish"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Assemble là lắp ráp. Mục tiêu ở đây là phát hiện lỗi trên những chiếc ghế đã lắp xong để quyết định sửa chiếc nào.",
+            "Inspect something for defects là kiểm tra kỹ để tìm lỗi. Ở đây cần tìm ốc vít bị lỏng và vết nứt trên khung từng chiếc ghế.",
+            "Replace là thay mới. Cần kiểm tra từng chiếc ghế để biết chiếc nào cần sửa nên chưa có căn cứ để thay tất cả.",
+            "Polish là đánh bóng. Làm cho bề mặt ghế sáng bóng không giúp xác định ốc vít nào bị lỏng."
+          ]
+        },
+        "b": {
+          "id": "q-02552693a8f82c65",
+          "prompt": "To find the source of the leak, the plumber will ___ the pipes under the office sink with a flashlight.",
+          "options": [
+            "seal",
+            "disconnect",
+            "install",
+            "inspect"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Seal là bịt kín. Thợ sửa ống nước cần dùng đèn pin tìm chỗ rò rỉ trước khi có thể bịt chỗ đó.",
+            "Disconnect là tháo rời các mối nối. Người thợ dùng đèn pin để nhìn rõ chỗ rò nước trên đường ống.",
+            "Install là lắp đặt. Đường ống dưới bồn rửa đã có sẵn và đang bị rò nước.",
+            "Inspect là kiểm tra kỹ. Người thợ dùng đèn pin soi đường ống dưới bồn rửa để tìm nơi nước rò ra."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0082",
+        "a": {
+          "id": "q-b6cfd12efb004d49",
+          "prompt": "Since the office monitor cannot be repaired, the supplier will send a ___ of the same size and model at no charge.",
+          "options": [
+            "replacement",
+            "refund",
+            "technician",
+            "warranty"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Replacement là vật thay thế. Màn hình cũ không sửa được nên nhà cung cấp sẽ gửi một chiếc khác cùng cỡ và cùng mẫu.",
+            "Refund là khoản tiền hoàn lại. “Of the same size and model” mô tả một màn hình khác cùng loại.",
+            "Technician là kỹ thuật viên. Kích thước và mẫu mã ở đây là đặc điểm của màn hình được gửi đến.",
+            "Warranty là cam kết bảo hành. Thứ nhà cung cấp sẽ gửi có cùng kích thước và mẫu mã với màn hình hỏng."
+          ]
+        },
+        "b": {
+          "id": "q-116c5ac08a0b3736",
+          "prompt": "When the handle broke off the filing cabinet, Hoa found a matching ___ in the supply closet and screwed it into place.",
+          "options": [
+            "label",
+            "replacement",
+            "receipt",
+            "manual"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Label là nhãn dán để phân biệt các ngăn tủ. Thứ Hoa cần lắp vào tủ phải dùng được để kéo ngăn tủ ra như tay nắm cũ.",
+            "A matching replacement là vật thay thế cùng kiểu với vật cũ. Hoa tìm được một tay nắm cùng kiểu và bắt vít vào chỗ tay nắm đã gãy.",
+            "Receipt là biên lai mua hàng. “Screwed it into place” cho biết Hoa đã lắp một bộ phận vào tủ bằng vít.",
+            "Manual là sách hướng dẫn. Hoa có thể đọc sách để biết cách lắp, còn thứ cô bắt vít vào tủ là tay nắm mới."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0098",
+        "a": {
+          "id": "q-9982af50414d765a",
+          "prompt": "The renovation budget lists new power outlets and wiring under ___ work.",
+          "options": [
+            "structural",
+            "mechanical",
+            "electrical",
+            "decorative"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Structural work là công việc liên quan đến kết cấu chịu lực của tòa nhà, như sửa cột. Hạng mục này gồm ổ cắm và dây dẫn điện.",
+            "Mechanical work là công việc về cơ khí, chẳng hạn sửa bánh răng. Hạng mục trong dự toán là lắp ổ cắm và đi dây điện.",
+            "Electrical work là công việc về điện. Lắp ổ cắm mới và đi dây điện đều thuộc hạng mục này.",
+            "Decorative work là công việc trang trí. Ổ cắm và dây dẫn có chức năng cấp điện cho thiết bị trong phòng."
+          ]
+        },
+        "b": {
+          "id": "q-a67691ee339495af",
+          "prompt": "The technician confirmed that the problem with the office fan was ___ when she found a broken wire that cut power to the motor.",
+          "options": [
+            "electrical",
+            "mechanical",
+            "seasonal",
+            "cosmetic"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Electrical nghĩa là liên quan đến điện. Ở đây, dây bị đứt khiến động cơ quạt mất điện.",
+            "Mechanical chỉ sự cố cơ khí, chẳng hạn cánh quạt bị kẹt. Kết quả kiểm tra cho thấy dòng điện bị ngắt do đứt dây.",
+            "Seasonal nghĩa là xảy ra theo mùa. Nguyên nhân quạt ngừng chạy đã được xác định là dây bị đứt.",
+            "Cosmetic chỉ vấn đề về hình thức bên ngoài. Dây bị đứt ảnh hưởng trực tiếp đến hoạt động của động cơ."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0497",
+        "a": {
+          "id": "q-ca3be25779256a62",
+          "prompt": "The mailroom scale was clearly ___ because it showed three different weights for the same sealed package within a minute.",
+          "options": [
+            "accurate",
+            "portable",
+            "digital",
+            "faulty"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Accurate nghĩa là chính xác. Ba kết quả khác nhau trong một phút cho cùng một kiện hàng cho thấy số đo thiếu tin cậy.",
+            "Portable nghĩa là dễ mang theo. Các số đo khác nhau cho thấy cân có vấn đề khi đo, chưa cho biết cân có dễ di chuyển hay không.",
+            "Digital nghĩa là dùng công nghệ kỹ thuật số. Cả cân điện tử lẫn cân cơ đều có thể cho kết quả thiếu nhất quán khi bị hỏng.",
+            "Faulty nghĩa là bị lỗi. Kiện hàng vẫn còn nguyên niêm phong mà cân lại báo ba trọng lượng khác nhau trong một phút."
+          ]
+        },
+        "b": {
+          "id": "q-9f5955e970132729",
+          "prompt": "The technician traced the paper jams to a ___ roller that pulled in several sheets at once instead of one.",
+          "options": [
+            "stationary",
+            "faulty",
+            "reliable",
+            "missing"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Stationary nghĩa là đứng yên. Trục lăn vẫn quay để cuốn giấy vào máy nhưng kéo quá nhiều tờ cùng lúc.",
+            "Faulty nghĩa là hoạt động sai do bị lỗi. Trục lăn phải kéo từng tờ nhưng lại cuốn nhiều tờ cùng lúc.",
+            "Reliable nghĩa là hoạt động đáng tin cậy. Trục lăn gây kẹt giấy vì kéo nhiều tờ cùng lúc.",
+            "Missing nghĩa là bị thiếu. Trục lăn vẫn có trong máy vì chính nó đã cuốn nhiều tờ giấy vào cùng lúc."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0429",
+        "a": {
+          "id": "q-031c610cf67d71b9",
+          "prompt": "The front entrance will be closed ___ for painting from 8 to 10 a.m. and will reopen as soon as the work is finished.",
+          "options": [
+            "temporarily",
+            "permanently",
+            "annually",
+            "repeatedly"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Temporarily nghĩa là tạm thời. Lối vào chỉ đóng trong hai giờ để sơn và sẽ mở lại khi công việc hoàn tất.",
+            "Permanently nghĩa là vĩnh viễn. Thông báo đã nêu rõ lối vào sẽ mở lại sau khi sơn xong.",
+            "Annually nghĩa là hằng năm. Khoảng từ 8 đến 10 giờ sáng cho biết thời gian đóng cửa lần này, còn câu không nêu lịch sơn hằng năm.",
+            "Repeatedly nghĩa là nhiều lần. Thông báo chỉ nêu một đợt đóng cửa kéo dài hai giờ để sơn."
+          ]
+        },
+        "b": {
+          "id": "q-fcece6fff3b99496",
+          "prompt": "The sales team will be based in the training room ___, moving back to its own office on Friday when the floor repairs are complete.",
+          "options": [
+            "previously",
+            "permanently",
+            "temporarily",
+            "regularly"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Previously nghĩa là trước đây. “Will be based” cho biết nhóm sắp chuyển đến phòng đào tạo để làm việc.",
+            "Permanently nghĩa là lâu dài, vĩnh viễn. Nếu nhóm làm việc cố định ở phòng đào tạo thì sẽ mâu thuẫn với kế hoạch trở về văn phòng vào thứ Sáu.",
+            "Temporarily nghĩa là tạm thời. Nhóm chỉ chuyển sang phòng đào tạo trong lúc sửa sàn văn phòng và sẽ trở về vào thứ Sáu.",
+            "Regularly nghĩa là đều đặn theo lịch. Nhóm chỉ cần chuyển chỗ cho đợt sửa sàn văn phòng lần này."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "title": "Tài chính",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0187",
+        "word": "audit",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "cuộc kiểm toán sổ sách tài chính",
+        "collocation": "an internal audit",
+        "exampleEn": "An internal audit revealed that we had paid the same supplier twice for one order.",
+        "exampleVi": "Cuộc kiểm toán nội bộ cho thấy chúng tôi đã thanh toán trùng một đơn hàng cho nhà cung cấp.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0238",
+        "word": "transaction",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "giao dịch thanh toán",
+        "collocation": "a card transaction",
+        "exampleEn": "The bank sent me a text message to confirm a card transaction at a gas station.",
+        "exampleVi": "Ngân hàng nhắn tin cho tôi để xác nhận một giao dịch thanh toán bằng thẻ tại trạm xăng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0455",
+        "word": "withdrawal",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "việc rút tiền từ tài khoản ngân hàng",
+        "collocation": "make a cash withdrawal",
+        "exampleEn": "Can I make a cash withdrawal at this branch with just my passport?",
+        "exampleVi": "Tôi có thể rút tiền mặt tại chi nhánh này nếu chỉ mang theo hộ chiếu không?",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0686",
+        "word": "payable",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "phải được thanh toán",
+        "collocation": "payable in advance",
+        "exampleEn": "The full course fee is payable in advance.",
+        "exampleVi": "Học viên phải đóng trước toàn bộ học phí.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0297",
+        "word": "annually",
+        "partOfSpeech": "trạng từ",
+        "meaningVi": "mỗi năm một lần",
+        "collocation": "review salaries annually",
+        "exampleEn": "We review salaries annually in March, just before the new budget takes effect.",
+        "exampleVi": "Chúng tôi xét lương mỗi năm một lần vào tháng Ba, ngay trước khi bắt đầu áp dụng ngân sách mới.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0022",
+        "word": "accountant",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "kế toán viên",
+        "collocation": "a company accountant",
+        "exampleEn": "A company accountant showed us how to record travel expenses.",
+        "exampleVi": "Một kế toán viên của công ty đã hướng dẫn chúng tôi cách ghi sổ các khoản chi phí đi lại.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0316",
+        "word": "banker",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "chuyên viên ngân hàng",
+        "collocation": "speak with a banker",
+        "exampleEn": "The bakery owner wants to speak with a banker about a loan for a second oven.",
+        "exampleVi": "Chủ tiệm bánh muốn trao đổi với chuyên viên ngân hàng về khoản vay để mua thêm một lò nướng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0276",
+        "word": "calculator",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "máy tính cầm tay",
+        "collocation": "use a calculator",
+        "exampleEn": "Use a calculator to check the discount before you print the price tags.",
+        "exampleVi": "Hãy dùng máy tính cầm tay để kiểm tra lại số tiền được giảm trước khi in nhãn giá.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0795",
+        "word": "teller",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "giao dịch viên tại quầy ngân hàng",
+        "collocation": "a bank teller",
+        "exampleEn": "A bank teller exchanged my twenty-dollar bill for smaller bills.",
+        "exampleVi": "Một giao dịch viên ngân hàng đã đổi tờ 20 đô la của tôi thành những tờ có mệnh giá nhỏ hơn.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-1030",
+        "word": "auditor",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "kiểm toán viên",
+        "collocation": "an independent auditor",
+        "exampleEn": "An independent auditor asked for a copy of our bank statement for May.",
+        "exampleVi": "Một kiểm toán viên độc lập đã đề nghị chúng tôi cung cấp một bản sao kê tài khoản ngân hàng tháng Năm.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0187",
+        "a": {
+          "id": "q-e5639122968d3787",
+          "prompt": "To check for errors in its financial statements, the charity hired an outside firm to conduct a formal ___.",
+          "options": [
+            "forecast",
+            "estimate",
+            "survey",
+            "audit"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Forecast là dự báo. Tổ chức từ thiện muốn kiểm tra số liệu đã ghi trong báo cáo, còn dự báo dùng để ước tính tình hình sắp tới.",
+            "Estimate là con số ước tính. Các số liệu đã có sẵn trong báo cáo và cần được kiểm tra xem có sai sót hay không.",
+            "Survey là cuộc khảo sát để thu thập thông tin từ nhiều người. Công việc ở đây là xác minh tính chính xác của báo cáo tài chính.",
+            "Audit là cuộc kiểm toán. Việc thuê một đơn vị bên ngoài kiểm tra độ chính xác của báo cáo tài chính là dấu hiệu cho thấy đây là cuộc kiểm toán độc lập."
+          ]
+        },
+        "b": {
+          "id": "q-fab2ef3c8e5cb3a5",
+          "prompt": "During the payroll ___, the team compared time sheets with pay records to verify every overtime payment.",
+          "options": [
+            "negotiation",
+            "audit",
+            "transfer",
+            "increase"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Negotiation là cuộc thương lượng. Nhóm đang đối chiếu các khoản tiền đã trả, còn thương lượng thường nhằm thống nhất mức lương hoặc điều kiện làm việc.",
+            "Payroll audit là cuộc kiểm toán tiền lương. Nhóm đối chiếu bảng chấm công với sổ lương để kiểm tra từng khoản tiền làm thêm giờ.",
+            "Transfer là việc chuyển tiền. “Verify every overtime payment” cho thấy nhóm đang kiểm tra từng khoản đã trả cho nhân viên.",
+            "Increase là mức tăng. Nhóm kiểm tra xem tiền làm thêm giờ đã được trả đúng hay chưa, còn tăng quỹ lương là thay đổi tổng số tiền chi trả."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0238",
+        "a": {
+          "id": "q-9c8a71a6448f844c",
+          "prompt": "The payment processor charges our store a fixed fee for each credit card ___, regardless of the purchase amount.",
+          "options": [
+            "transaction",
+            "application",
+            "statement",
+            "limit"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Credit card transaction là giao dịch thanh toán bằng thẻ tín dụng. Cửa hàng chịu một mức phí cố định cho mỗi lần khách trả tiền bằng thẻ, dù giá trị đơn hàng là bao nhiêu.",
+            "Application là đơn đăng ký mở thẻ. “Purchase amount” gắn khoản phí với việc khách mua hàng tại cửa hàng.",
+            "Statement là bản sao kê, thường liệt kê nhiều lần mua hàng. Đơn vị xử lý thanh toán tính phí cửa hàng theo từng lần khách dùng thẻ.",
+            "Limit là hạn mức thẻ tín dụng. Hạn mức cho biết chủ thẻ có thể chi tiêu tối đa bao nhiêu, còn phí ở đây gắn với việc mua hàng."
+          ]
+        },
+        "b": {
+          "id": "q-f04d941426bf03e2",
+          "prompt": "Our booking system lets travelers pay for all four tickets in a single ___ with just one charge to their account.",
+          "options": [
+            "quote",
+            "receipt",
+            "transaction",
+            "refund"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Quote là báo giá để khách xem xét trước khi mua. Tài khoản chỉ bị trừ tiền khi khách thanh toán.",
+            "Receipt là biên lai khách nhận sau khi trả tiền. “Pay for all four tickets” mô tả cách thanh toán tiền vé.",
+            "In a single transaction nghĩa là trong một giao dịch. Tài khoản của khách chỉ bị trừ tiền một lần cho cả bốn vé.",
+            "Refund là khoản hoàn tiền cho khách. “One charge to their account” cho biết hệ thống trừ tiền mua vé từ tài khoản của khách."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0455",
+        "a": {
+          "id": "q-350bf5f50eb688e7",
+          "prompt": "The ATM declined my cash ___ because I had already taken out the daily maximum of $500.",
+          "options": [
+            "deposit",
+            "withdrawal",
+            "refund",
+            "balance"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Cash deposit là việc nộp tiền vào tài khoản. “Taken out” cho biết khách đã lấy tiền ra đến mức tối đa trong ngày.",
+            "Cash withdrawal là việc rút tiền mặt. Khách đã rút đủ 500 đô la trong ngày nên máy ATM từ chối yêu cầu rút thêm.",
+            "Cash refund là khoản tiền mặt hoàn lại cho người mua. Khách đang dùng máy ATM và đã chạm hạn mức rút tiền trong ngày.",
+            "Cash balance là số dư tiền mặt. Máy ATM có thể từ chối một yêu cầu giao dịch, còn số dư là con số cho biết khách còn bao nhiêu tiền."
+          ]
+        },
+        "b": {
+          "id": "q-3bdda3a5634fee7e",
+          "prompt": "The manager made a $300 ___ from the store’s bank account and brought the cash back for the registers.",
+          "options": [
+            "repayment",
+            "contribution",
+            "deposit",
+            "withdrawal"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Repayment là khoản trả nợ. Người quản lý mang tiền về cửa hàng để có sẵn tiền mặt ở quầy thu ngân.",
+            "Contribution là khoản đóng góp cho một quỹ hoặc hoạt động. Người quản lý mang tiền về để dùng tại các quầy thu ngân của cửa hàng.",
+            "Deposit là khoản tiền gửi vào tài khoản. Giới từ “from” và chi tiết mang tiền mặt về cửa hàng cho thấy tiền đi ra khỏi tài khoản.",
+            "Make a withdrawal from an account là rút tiền từ tài khoản. Người quản lý lấy 300 đô la tiền mặt từ ngân hàng để bổ sung tiền cho các quầy thu ngân."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0686",
+        "a": {
+          "id": "q-027d2b63722c1d85",
+          "prompt": "Under the lease, rent is ___ on the first day of each month, and a late fee applies the next day.",
+          "options": [
+            "refundable",
+            "optional",
+            "payable",
+            "negotiable"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Refundable nghĩa là có thể được hoàn lại. Phí phạt trả chậm cho biết ngày mùng một là hạn trả tiền thuê.",
+            "Optional nghĩa là tùy chọn. Người thuê sẽ bị phạt nếu trả chậm nên việc trả tiền thuê là bắt buộc.",
+            "Payable on the first day nghĩa là phải thanh toán vào ngày đầu tháng. Từ ngày mùng hai, người thuê đã phải chịu phí trả chậm.",
+            "Negotiable nghĩa là có thể thương lượng. Điều khoản tính phí trả chậm từ ngày hôm sau cho thấy hợp đồng đang ấn định ngày thu tiền."
+          ]
+        },
+        "b": {
+          "id": "q-0651d7476c72504d",
+          "prompt": "The construction contract calls for two payments, with a 20 percent deposit due today and the balance ___ upon completion.",
+          "options": [
+            "payable",
+            "overdue",
+            "refundable",
+            "included"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Payable nghĩa là phải được thanh toán. Hợp đồng quy định khách đặt cọc 20% hôm nay và trả hết số tiền còn lại khi công trình hoàn tất.",
+            "Overdue nghĩa là đã quá hạn. Hợp đồng quy định lịch thanh toán hai đợt. “Upon completion” chỉ thời điểm hoàn tất công trình. Không có dấu hiệu khách đã trễ hạn.",
+            "Refundable nghĩa là có thể được hoàn lại. Khoản đặt cọc 20% đến hạn hôm nay. Phần còn lại là khoản khách phải trả trong đợt thứ hai khi công trình hoàn tất.",
+            "Included nghĩa là đã được tính gộp vào một khoản khác. Thời điểm công trình hoàn tất là mốc trả tiền thứ hai mà hợp đồng quy định."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0297",
+        "a": {
+          "id": "q-bf3d1e4a1ac74921",
+          "prompt": "The software company bills us ___, sending just one invoice each January to cover the next 12 months.",
+          "options": [
+            "monthly",
+            "quarterly",
+            "weekly",
+            "annually"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Monthly là mỗi tháng một lần. Nếu lập hóa đơn hằng tháng, công ty sẽ gửi 12 hóa đơn mỗi năm. Ở đây, một hóa đơn vào tháng Một đã bao trọn 12 tháng.",
+            "Quarterly là mỗi quý một lần, tức bốn lần trong năm. Hóa đơn tháng Một đã bao gồm phí của cả 12 tháng.",
+            "Weekly là mỗi tuần một lần. Công ty chỉ gửi một hóa đơn vào tháng Một hằng năm cho cả 12 tháng tiếp theo.",
+            "Annually là mỗi năm một lần. Công ty gửi đúng một hóa đơn vào tháng Một hằng năm cho 12 tháng sử dụng phần mềm."
+          ]
+        },
+        "b": {
+          "id": "q-785733ee59b5009c",
+          "prompt": "The bank used to add interest to this account every three months, but it now does so ___, only on December 31.",
+          "options": [
+            "quarterly",
+            "monthly",
+            "annually",
+            "semiannually"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Quarterly là mỗi quý một lần. “Every three months” là lịch cộng lãi trước đây, còn câu hỏi yêu cầu lịch hiện nay.",
+            "Monthly là mỗi tháng một lần. Ngân hàng chỉ cộng lãi vào ngày 31 tháng 12 nên các tháng khác không có lần cộng lãi nào.",
+            "Annually nghĩa là mỗi năm một lần. Từ “only” giới hạn thời điểm cộng lãi vào đúng một ngày trong năm là ngày 31 tháng 12.",
+            "Semiannually là mỗi năm hai lần. Lịch mới chỉ có một ngày cộng lãi duy nhất vào cuối năm."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "Chăm sóc khách hàng",
+    "version": 2,
+    "status": "needs_review",
+    "cards": [
+      {
+        "id": "tsl12-0003",
+        "word": "client",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "khách hàng thuê dịch vụ chuyên môn",
+        "collocation": "a new client",
+        "exampleEn": "A new client asked our firm for a quote to translate a training manual into Vietnamese.",
+        "exampleVi": "Một khách hàng mới đề nghị công ty chúng tôi báo giá dịch tài liệu đào tạo sang tiếng Việt.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0025",
+        "word": "publish",
+        "partOfSpeech": "động từ",
+        "meaningVi": "đăng tải nội dung để công chúng đọc",
+        "collocation": "publish a notice",
+        "exampleEn": "The ferry company will publish a notice about the new fares on its website.",
+        "exampleVi": "Công ty vận tải phà sẽ đăng thông báo về giá vé mới trên trang web của mình.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0321",
+        "word": "polite",
+        "partOfSpeech": "tính từ",
+        "meaningVi": "lịch sự trong cách giao tiếp",
+        "collocation": "a polite reply",
+        "exampleEn": "The hotel sent a polite reply explaining why it could not allow pets.",
+        "exampleVi": "Khách sạn gửi thư trả lời lịch sự, giải thích lý do không thể cho khách mang theo thú cưng.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0128",
+        "word": "feedback",
+        "partOfSpeech": "danh từ không đếm được",
+        "meaningVi": "ý kiến phản hồi về sản phẩm hoặc dịch vụ",
+        "collocation": "customer feedback",
+        "exampleEn": "Based on customer feedback, the store added a second fitting room.",
+        "exampleVi": "Dựa trên ý kiến phản hồi của khách hàng, cửa hàng đã bố trí thêm một phòng thử đồ.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0011",
+        "word": "sincerely",
+        "partOfSpeech": "trạng từ",
+        "meaningVi": "một cách chân thành",
+        "collocation": "sincerely apologize",
+        "exampleEn": "We sincerely apologize for sending your order to the wrong address.",
+        "exampleVi": "Chúng tôi thành thật xin lỗi vì đã gửi đơn hàng của quý khách đến nhầm địa chỉ.",
+        "sourceIds": [
+          "tsl12"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0020",
+        "word": "brochure",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "tập sách mỏng giới thiệu sản phẩm hoặc dịch vụ",
+        "collocation": "a travel brochure",
+        "exampleEn": "The agent gave us a travel brochure with maps of the walking tours.",
+        "exampleVi": "Nhân viên tư vấn đưa cho chúng tôi một tập sách giới thiệu du lịch có bản đồ các tuyến tham quan đi bộ.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0275",
+        "word": "salesperson",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "nhân viên bán hàng",
+        "collocation": "ask a salesperson for help",
+        "exampleEn": "If you cannot find your shoe size, ask a salesperson for help.",
+        "exampleVi": "Nếu không tìm được giày đúng cỡ, bạn hãy nhờ nhân viên bán hàng giúp.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0376",
+        "word": "showroom",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "phòng trưng bày sản phẩm",
+        "collocation": "visit our showroom",
+        "exampleEn": "Visit our showroom to try out the new office chairs.",
+        "exampleVi": "Mời quý khách đến phòng trưng bày của chúng tôi để ngồi thử các mẫu ghế văn phòng mới.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0454",
+        "word": "vendor",
+        "partOfSpeech": "danh từ",
+        "meaningVi": "người bán hàng tại quầy hoặc sạp",
+        "collocation": "a food vendor",
+        "exampleEn": "A food vendor at the fair offered us a free sample of her homemade jam.",
+        "exampleVi": "Một người bán đồ ăn tại hội chợ mời chúng tôi nếm thử miễn phí món mứt do cô tự làm.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      },
+      {
+        "id": "tsl12-0806",
+        "word": "browse",
+        "partOfSpeech": "động từ",
+        "meaningVi": "xem qua hàng hóa khi chưa định mua món nào cụ thể",
+        "collocation": "browse the shelves",
+        "exampleEn": "You can browse the shelves while we wrap your gift.",
+        "exampleVi": "Quý khách có thể xem qua các mặt hàng trên kệ trong lúc chúng tôi gói quà.",
+        "sourceIds": [
+          "tsl12",
+          "scenewords"
+        ],
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "pairs": [
+      {
+        "cardId": "tsl12-0003",
+        "a": {
+          "id": "q-63eb88dcc26df1cf",
+          "prompt": "The café became our first ___ when it hired our advertising agency to promote its new menu.",
+          "options": [
+            "client",
+            "supplier",
+            "branch",
+            "competitor"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Client là khách hàng thuê dịch vụ. Quán cà phê thuê công ty quảng cáo của chúng tôi giới thiệu thực đơn mới nên quán là khách hàng của công ty.",
+            "Supplier là nhà cung cấp. Trong hợp đồng này, quán cà phê là bên thuê dịch vụ quảng cáo, còn công ty chúng tôi cung cấp dịch vụ đó.",
+            "Branch là chi nhánh của một doanh nghiệp. Việc quán thuê công ty quảng cáo cho thấy hai bên có quan hệ mua bán dịch vụ.",
+            "Competitor là đối thủ cạnh tranh. Quán kinh doanh đồ ăn thức uống và thuê công ty làm quảng cáo, hai bên hoạt động trong các lĩnh vực khác nhau."
+          ]
+        },
+        "b": {
+          "id": "q-a2499383957fa268",
+          "prompt": "Our law firm sends each bill directly to the ___ who hired us to review a rental agreement.",
+          "options": [
+            "applicant",
+            "colleague",
+            "client",
+            "trainee"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Applicant là người nộp đơn, chẳng hạn để xin việc. Câu này xác định người nhận hóa đơn qua việc thuê công ty luật xem xét hợp đồng.",
+            "Colleague là đồng nghiệp, tức người cùng làm việc với luật sư. “Hired us” xác định người nhận hóa đơn theo vai trò là bên thuê dịch vụ.",
+            "Client là khách hàng thuê dịch vụ chuyên môn. Người nhận hóa đơn chính là khách hàng đã nhờ công ty luật xem xét hợp đồng thuê.",
+            "Trainee là người đang được đào tạo. Hóa đơn ở đây liên quan đến việc thuê công ty luật xem xét hợp đồng."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0025",
+        "a": {
+          "id": "q-9dd7cb6127a82051",
+          "prompt": "With the guest’s permission, the hotel will ___ her review on its home page for future visitors to read.",
+          "options": [
+            "file",
+            "publish",
+            "draft",
+            "remove"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "File là lưu vào hồ sơ. Chỉ lưu lời nhận xét trong hồ sơ của khách thì những người truy cập trang chủ chưa đọc được.",
+            "Publish là đăng công khai. Khách sạn đã xin phép khách để đưa nhận xét của cô lên trang chủ cho người khác đọc.",
+            "Draft là viết bản nháp. Nhận xét là của khách và khách sạn muốn đưa nội dung đó lên trang chủ để mọi người đọc.",
+            "Remove là gỡ bỏ. Nếu gỡ nhận xét khỏi trang chủ, những người truy cập sau sẽ không đọc được."
+          ]
+        },
+        "b": {
+          "id": "q-a5bcca81e51a166c",
+          "prompt": "The local newspaper will ___ the new bus schedule in Friday’s edition so readers can cut it out and keep it.",
+          "options": [
+            "publish",
+            "request",
+            "approve",
+            "postpone"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Publish ở đây là đăng trên báo. Độc giả có thể cắt lịch xe buýt ra để giữ lại vì lịch được đăng trong số báo thứ Sáu.",
+            "Request là yêu cầu cung cấp. Để độc giả có thể cắt lịch xe buýt ra, tờ báo phải đăng cả lịch trong số báo thứ Sáu.",
+            "Approve là phê duyệt. Chỉ phê duyệt lịch xe chưa giúp độc giả có bản in để cắt ra và giữ lại.",
+            "Postpone là hoãn lại. Độc giả cần có bản in của lịch xe để cắt ra và giữ lại, còn việc hoãn lại không tạo ra bản in đó."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0321",
+        "a": {
+          "id": "q-f2d90537abd2c57c",
+          "prompt": "Our agents must remain ___ even with angry callers, always saying “please” and “thank you” and never interrupting.",
+          "options": [
+            "silent",
+            "critical",
+            "informal",
+            "polite"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Silent là im lặng. Nhân viên được yêu cầu nói “please” và “thank you” khi trao đổi với khách.",
+            "Critical khi nói về thái độ có nghĩa là hay chỉ trích. Các hành vi được yêu cầu là lắng nghe và tôn trọng người gọi.",
+            "Informal là thân mật, thoải mái. Lắng nghe và dùng lời lẽ tôn trọng thể hiện phép lịch sự trong cả giao tiếp thân mật lẫn trang trọng.",
+            "Polite nghĩa là lịch sự. Những lời “please”, “thank you” và việc tránh ngắt lời khách đều thể hiện phép lịch sự."
+          ]
+        },
+        "b": {
+          "id": "q-bd078d7e129caa66",
+          "prompt": "The receptionist replaced “Give me your name” with “May I have your name?” to make the request sound more ___.",
+          "options": [
+            "urgent",
+            "polite",
+            "specific",
+            "accurate"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Urgent nghĩa là khẩn cấp. Cách hỏi “May I…” làm lời đề nghị nhẹ nhàng hơn và không hề giục khách trả lời ngay.",
+            "Polite nghĩa là lịch sự. Nhân viên lễ tân dùng câu hỏi “May I…?” thay cho câu mệnh lệnh để hỏi tên khách một cách nhã nhặn hơn.",
+            "Specific nghĩa là cụ thể. Cả hai cách nói đều chỉ yêu cầu khách cho biết tên, không cách nào yêu cầu thêm chi tiết.",
+            "Accurate nghĩa là chính xác. Việc chuyển từ câu mệnh lệnh sang câu hỏi làm thay đổi giọng điệu, còn thông tin cần hỏi vẫn là tên khách."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0128",
+        "a": {
+          "id": "q-d12a4061c7e4e72e",
+          "prompt": "After each delivery, we ask customers for ___ on our service by inviting them to rate the driver and suggest improvements.",
+          "options": [
+            "feedback",
+            "payment",
+            "permission",
+            "confirmation"
+          ],
+          "correctIndex": 0,
+          "explanationsVi": [
+            "Feedback là ý kiến phản hồi. Điểm khách chấm cho tài xế và đề xuất cải thiện dịch vụ đều là phản hồi của khách. Danh từ này không đếm được.",
+            "Payment là tiền thanh toán. Khách được mời chấm điểm và góp ý về dịch vụ sau khi nhận hàng.",
+            "Permission là sự cho phép. Công ty mời khách chấm điểm tài xế và đề xuất cách cải thiện dịch vụ. Cả hai yêu cầu đều nhằm thu thập ý kiến của khách.",
+            "Confirmation là sự xác nhận, chẳng hạn xác nhận đã nhận hàng. Đề nghị khách đánh giá và góp ý cho thấy công ty muốn biết cảm nhận của họ."
+          ]
+        },
+        "b": {
+          "id": "q-1d305e994ef1d6f9",
+          "prompt": "The bank redesigned the login screen in response to ___ from app users who said the buttons were hard to find.",
+          "options": [
+            "revenue",
+            "identification",
+            "training",
+            "feedback"
+          ],
+          "correctIndex": 3,
+          "explanationsVi": [
+            "Revenue là doanh thu. Cụm “in response to” dẫn vào điều khiến ngân hàng thay đổi giao diện. Người dùng phản ánh rằng các nút khó tìm. Câu không đề cập đến thay đổi về doanh thu.",
+            "Identification là giấy tờ hoặc thông tin xác minh danh tính. Người dùng đang nhận xét về cách bố trí các nút trên màn hình.",
+            "Training là hoạt động đào tạo. Người dùng mô tả khó khăn họ gặp khi đăng nhập chứ không hướng dẫn ngân hàng cách thiết kế ứng dụng.",
+            "Feedback là ý kiến phản hồi. Cụm “who said the buttons were hard to find” nêu rõ phản hồi của người dùng khiến ngân hàng thiết kế lại màn hình đăng nhập."
+          ]
+        }
+      },
+      {
+        "cardId": "tsl12-0011",
+        "a": {
+          "id": "q-064f7f7f5fbb7f77",
+          "prompt": "In a note to the repair crew, the director wrote, “We ___ appreciate the extra hours you spent restoring power to the factory.”",
+          "options": [
+            "sincere",
+            "sincerity",
+            "sincerely",
+            "sincerest"
+          ],
+          "correctIndex": 2,
+          "explanationsVi": [
+            "Sincere là tính từ, có thể đi với danh từ như trong “sincere thanks”. Chỗ trống đứng trước động từ “appreciate” nên cần trạng từ.",
+            "Sincerity là danh từ chỉ sự chân thành. Sau chủ ngữ “we”, cần một từ bổ nghĩa cho động từ “appreciate”.",
+            "Sincerely là trạng từ bổ nghĩa cho “appreciate”. Giám đốc thật lòng cảm kích đội sửa chữa đã làm thêm giờ để khôi phục nguồn điện cho nhà máy.",
+            "Sincerest là dạng so sánh nhất của tính từ “sincere”, thường gặp trong “our sincerest thanks”. Từ này không bổ nghĩa cho động từ “appreciate”."
+          ]
+        },
+        "b": {
+          "id": "q-c80caba1b7067a6e",
+          "prompt": "The retiring shop owner spoke from the heart as she ___ thanked her customers for twenty years of loyalty.",
+          "options": [
+            "jokingly",
+            "sincerely",
+            "mechanically",
+            "sarcastically"
+          ],
+          "correctIndex": 1,
+          "explanationsVi": [
+            "Jokingly nghĩa là nói đùa. “Spoke from the heart” cho thấy bà chủ muốn bày tỏ lòng biết ơn thật sự với những khách hàng lâu năm.",
+            "Sincerely nghĩa là một cách chân thành. “Spoke from the heart” cho thấy lời cảm ơn của bà chủ khi nghỉ hưu xuất phát từ tấm lòng.",
+            "Mechanically nghĩa là một cách máy móc, như nói theo thói quen. Bà chủ đã gửi gắm tình cảm thật của mình trong lời cảm ơn khách hàng.",
+            "Sarcastically nghĩa là với giọng mỉa mai. Giọng điệu này trái với lời cảm ơn từ đáy lòng dành cho khách hàng đã gắn bó suốt 20 năm."
+          ]
+        }
+      }
+    ]
+  }
+]

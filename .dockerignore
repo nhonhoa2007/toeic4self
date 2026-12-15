@@ -1,0 +1,22 @@
+# Chỉ gửi mã cần cho web và lệnh vận hành vào build context.
+**
+!package.json
+!pnpm-lock.yaml
+!tsconfig.json
+!next.config.ts
+!src/
+!src/**
+!scripts/operations.ts
+!sql/participation.sql
+**/*.test.*
+**/*.spec.*
+**/__tests__/
+**/fixtures/
+**/.env*
+**/*.key
+**/*.pem
+**/*.p12
+**/*.dump
+**/content/
+**/releases/
+**/backups/

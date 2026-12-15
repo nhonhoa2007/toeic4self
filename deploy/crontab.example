@@ -1,0 +1,6 @@
+# Dùng crontab của tài khoản vận hành. Điền MAILTO trước khi cài.
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=""
+5 * * * * /opt/toeic4self/scripts/infra-maintenance.sh purge
+20 0,12 * * * /opt/toeic4self/scripts/infra-maintenance.sh backup
+*/5 * * * * /opt/toeic4self/scripts/infra-monitor.sh

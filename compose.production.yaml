@@ -1,0 +1,82 @@
+name: toeic4self-production
+
+x-logging: &logging
+  driver: local
+  options: { max-size: 10m, max-file: '3' }
+
+x-node: &node
+  init: true
+  read_only: true
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=32m"]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  logging: *logging
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_DB: participation
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Missing POSTGRES_PASSWORD}
+      OPS_PASSWORD: ${OPS_PASSWORD:?Missing OPS_PASSWORD}
+      APP_PASSWORD: ${APP_PASSWORD:?Missing APP_PASSWORD}
+    networks: [private]
+    volumes:
+      - participation:/var/lib/postgresql/data
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./deploy/database:/opt/database:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, participation]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 512m
+
+  ops:
+    <<: *node
+    profiles: [ops]
+    image: toeic4self-ops:${IMAGE_TAG:?Missing IMAGE_TAG}
+    build: { context: ., target: ops }
+    networks: [private]
+    mem_limit: 256m
+    environment:
+      DATABASE_URL: postgresql://operator:${OPS_PASSWORD}@db:5432/participation
+      COHORT: ${COHORT:-internal}
+
+  web:
+    <<: *node
+    image: toeic4self-web:${IMAGE_TAG:?Missing IMAGE_TAG}
+    build: { context: ., target: runtime }
+    restart: unless-stopped
+    networks: [default, private]
+    mem_limit: 512m
+    ports: ['127.0.0.1:3000:3000']
+    environment:
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: postgresql://learner_api:${APP_PASSWORD}@db:5432/participation
+      SITE_URL: ${SITE_URL:?Missing SITE_URL}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:?Missing CONTACT_EMAIL}
+      COHORT: ${COHORT:-internal}
+      ANALYTICS_ENABLED: ${ANALYTICS_ENABLED:-0}
+      ANKI_ENABLED: ${ANKI_ENABLED:-0}
+      DISABLED_CARD_IDS: ${DISABLED_CARD_IDS:-}
+      REVIEW_SECRET: ${REVIEW_SECRET:?Missing REVIEW_SECRET}
+      LOCAL_DRAFTS: '0'
+      CONTENT_RELEASE_PATH: /release/active.json
+    volumes:
+      - type: bind
+        source: ./releases/active.json
+        target: /release/active.json
+        read_only: true
+        bind: { create_host_path: false }
+
+networks:
+  private: { internal: true }
+volumes:
+  participation:

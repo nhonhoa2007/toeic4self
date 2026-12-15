@@ -1,0 +1,88 @@
+{
+  "source": "Bài luyện tự soạn theo dạng TOEIC, không phải đề chính thức của ETS.",
+  "groups": [
+    {
+      "id": "g7-01",
+      "part": 7,
+      "materials": [
+        {
+          "type": "email",
+          "text": "From: Office Services\nTo: All staff\nSubject: Friday deliveries\n\nThe front lobby will be closed for painting this Friday. Couriers should use the side entrance on Mill Street between 8 a.m. and 4 p.m. Please tell any suppliers you are expecting about the change. Deliveries after 4 p.m. must be arranged in advance by calling extension 203. The front lobby will reopen on Monday."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "p5-01",
+      "part": 5,
+      "group_id": null,
+      "prompt": "Please review the figures ------- before sending the report to the client.",
+      "options": {"A": "care", "B": "careful", "C": "carefully", "D": "carefulness"},
+      "answer": "C",
+      "explanation_vi": "Cần trạng từ carefully để bổ nghĩa cho động từ review. Careful là tính từ, còn care và carefulness không làm trạng từ trong câu này.",
+      "tags": ["word_form", "adverb"]
+    },
+    {
+      "id": "p5-02",
+      "part": 5,
+      "group_id": null,
+      "prompt": "The new branch has served more than 500 customers ------- it opened in May.",
+      "options": {"A": "during", "B": "since", "C": "until", "D": "despite"},
+      "answer": "B",
+      "explanation_vi": "Since nối mệnh đề chỉ mốc bắt đầu trong quá khứ với hành động tính đến hiện tại. During và despite thường đi với cụm danh từ. Until chỉ mốc kết thúc.",
+      "tags": ["conjunction", "present_perfect"]
+    },
+    {
+      "id": "p5-03",
+      "part": 5,
+      "group_id": null,
+      "prompt": "All visitors are required to ------- an appointment before touring the factory.",
+      "options": {"A": "do", "B": "take", "C": "put", "D": "make"},
+      "answer": "D",
+      "explanation_vi": "Make an appointment là cụm từ cố định có nghĩa là đặt lịch hẹn.",
+      "tags": ["collocation"]
+    },
+    {
+      "id": "p5-04",
+      "part": 5,
+      "group_id": null,
+      "prompt": "The warehouse manager requested a ------- estimate of the shipping costs.",
+      "options": {"A": "detailed", "B": "detail", "C": "details", "D": "detailing"},
+      "answer": "A",
+      "explanation_vi": "Detailed là tính từ bổ nghĩa cho danh từ estimate. A detailed estimate là một bản dự toán chi tiết.",
+      "tags": ["word_form", "adjective"]
+    },
+    {
+      "id": "p7-01",
+      "part": 7,
+      "group_id": "g7-01",
+      "prompt": "Why will the front lobby be closed on Friday?",
+      "options": {"A": "A staff meeting is scheduled.", "B": "It will be painted.", "C": "New furniture will arrive.", "D": "The company will be moving."},
+      "answer": "B",
+      "explanation_vi": "Cụm closed for painting trong câu đầu cho biết sảnh đóng cửa để sơn lại. It will be painted diễn đạt lại cùng ý.",
+      "tags": ["detail", "paraphrase"]
+    },
+    {
+      "id": "p7-02",
+      "part": 7,
+      "group_id": "g7-01",
+      "prompt": "What should an employee do to arrange a delivery for 5 p.m. on Friday?",
+      "options": {"A": "Meet the courier in the front lobby.", "B": "Wait until Monday.", "C": "Call extension 203 in advance.", "D": "Send an e-mail to the painter."},
+      "answer": "C",
+      "explanation_vi": "5 giờ chiều nằm sau mốc 4 giờ. Email yêu cầu gọi trước đến số máy lẻ 203 để sắp xếp các lần giao hàng sau giờ này.",
+      "tags": ["detail", "time"]
+    }
+  ],
+  "vocabulary": [
+    {"id": "v01", "term": "make an appointment", "meaning_vi": "đặt lịch hẹn", "example": "I need to make an appointment with the branch manager.", "question_id": "p5-03"},
+    {"id": "v02", "term": "in advance", "meaning_vi": "trước, từ trước", "example": "Please book the meeting room at least one day in advance.", "question_id": "p7-02"}
+  ],
+  "attempts": [],
+  "reviews": [],
+  "examples_only": {
+    "note_vi": "Hai bản ghi minh họa dưới đây không tính vào lịch sử học. Khi sử dụng, ghi mỗi lượt làm vào attempts và lịch ôn vào reviews.",
+    "attempt": {"question_id": "p5-01", "selected": "B", "correct": false, "seconds": 17, "guessed": false, "error_reason": "Nhầm tính từ với trạng từ", "answered_at": "2026-12-14T19:30:00+07:00"},
+    "review": {"question_id": "p5-01", "due_on": "2026-12-15", "interval_days": 1}
+  }
+}

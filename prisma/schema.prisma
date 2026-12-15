@@ -1,0 +1,59 @@
+datasource db {
+  provider = "postgresql"
+}
+
+enum EditorialStatus {
+  needs_review
+  needs_content
+}
+
+// Một phiên bản chỉ nhận một bộ dữ liệu và danh sách chọn cố định.
+model SourceSnapshot {
+  version    String            @id
+  sha256     String
+  metadata   Json
+  importedAt DateTime          @default(now())
+  entries    VocabularyEntry[]
+}
+
+model VocabularyEntry {
+  version   String
+  id        String
+  headword  String
+  word      String
+  license   String
+  sourceIds String[]
+  status    EditorialStatus
+  original  Json
+  source    SourceSnapshot  @relation(fields: [version], references: [version])
+  selection PlannedCard?
+  revisions CardRevision[]
+
+  @@id([version, id])
+}
+
+model PlannedCard {
+  version  String
+  entryId  String
+  lessonId String
+  position Int
+  focus    Boolean
+  entry    VocabularyEntry @relation(fields: [version, entryId], references: [version, id])
+
+  @@id([version, entryId])
+  @@unique([version, lessonId, position])
+}
+
+// Chỉ phục vụ biên tập. Lệnh nhập nguồn không ghi vào bảng này.
+model CardRevision {
+  entryId       String
+  revision      Int
+  sourceVersion String
+  entry         VocabularyEntry @relation(fields: [sourceVersion, entryId], references: [version, id])
+  content       Json
+  reviewer      String?
+  reviewedAt    DateTime?
+  createdAt     DateTime        @default(now())
+
+  @@id([entryId, revision])
+}
