@@ -1,4 +1,4 @@
-import { devices, expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import lessons from '../content/lessons.json'
 
 const lesson = lessons.find(item => item.id === '01')!
@@ -38,9 +38,9 @@ test('bàn phím đi từ lựa chọn đến lời giải rồi sang câu kế 
   await expect(page.getByRole('heading', { name: lesson.pairs[1].a.prompt })).toBeFocused()
 })
 
-test.describe('Pixel 5 ở múi giờ khác Việt Nam', () => {
-  const { userAgent, deviceScaleFactor, isMobile, hasTouch } = devices['Pixel 5']
-  test.use({ userAgent, deviceScaleFactor, isMobile, hasTouch, viewport: { width: 360, height: 800 }, timezoneId: 'America/Los_Angeles' })
+test.describe('Cảm ứng 360px ở múi giờ khác Việt Nam', () => {
+  // Keep each engine's own user agent; this is touch emulation, not a physical phone.
+  test.use({ deviceScaleFactor: 2, isMobile: true, hasTouch: true, viewport: { width: 360, height: 800 }, timezoneId: 'America/Los_Angeles' })
 
   test('nộp hai lần, giữ màn hình trống qua nửa đêm Việt Nam và chỉ tải B khi bắt đầu ôn', async ({ page }) => {
     await page.clock.install({ time: new Date('2026-12-31T23:58:00+07:00') })
@@ -105,6 +105,156 @@ test('hai tab nộp cùng lượt ôn chỉ tăng một nhịp', async ({ contex
   await expect(page.locator('.notebook-entry')).toContainText('Ôn ngày 18 tháng 12')
 })
 
+test('sổ học và số thẻ đến hạn cập nhật khi tab khác học hoặc ôn', async ({ context, page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-14T23:30:00+07:00'))
+  await page.goto('/')
+  const other = await context.newPage()
+  await scheduleFirstCard(other)
+  await button(page, 'Sổ lỗi').click()
+  await expect(page.locator('.notebook-entry')).toHaveCount(1)
+  for (const tab of [page, other]) {
+    await tab.clock.setFixedTime(new Date('2026-12-15T00:01:00+07:00'))
+    await tab.evaluate(() => window.dispatchEvent(new Event('focus')))
+  }
+  await button(page, 'Đến hạn 1').click()
+  await expect(page.getByRole('heading', { name: b.prompt })).toBeVisible()
+  await button(other, 'Đến hạn 1').click()
+  await other.getByRole('radio').nth(b.correctIndex).check()
+  await button(other, 'Nộp đáp án').click()
+  await expect(button(other, 'Xem kết quả')).toBeEnabled()
+  await button(page, 'Đến hạn').click()
+  await expect(page.getByRole('heading', { name: 'Chưa có thẻ đến hạn' })).toBeVisible()
+  await button(page, 'Sổ lỗi').click()
+  await expect(page.locator('.notebook-entry')).toContainText('Nhịp 3 ngày')
+  await expect(page.locator('.notebook-entry')).toContainText('Ôn ngày 18 tháng 12')
+})
+
+test('mở Đến hạn trong lúc liên kết bài đang tải vẫn giữ câu B khi câu A về chậm', async ({ page }) => {
+  await scheduleFirstCard(page)
+  await page.clock.setFixedTime(new Date('2026-12-15T12:00:00+07:00'))
+  const pending = Promise.withResolvers<void>()
+  const loading = Promise.withResolvers<void>()
+  const delivered = Promise.withResolvers<void>()
+  await page.route('**/api/practice?lessonId=01', async route => {
+    loading.resolve()
+    await pending.promise
+    try { await route.continue() } finally { delivered.resolve() }
+  }, { times: 1 })
+  await page.reload()
+  await loading.promise
+  await button(page, 'Đến hạn 1').click()
+  await expect(page.getByRole('heading', { name: b.prompt })).toBeVisible()
+  pending.resolve()
+  await delivered.promise
+  await button(page, 'Nộp đáp án').waitFor({ state: 'visible' })
+  await page.getByRole('radio').nth(b.correctIndex).check()
+  await button(page, 'Nộp đáp án').click()
+  await expect(page.locator('.review-comparison')).toBeVisible()
+  await expect(page.getByRole('heading', { name: b.prompt })).toBeVisible()
+})
+
+for (const correct of [true, false]) {
+  test('chỉ đối chiếu A/B sau khi nộp câu B ' + (correct ? 'đúng' : 'sai'), async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 })
+    await scheduleFirstCard(page)
+    await expect(page.locator('.review-comparison')).toHaveCount(0)
+    await page.clock.setFixedTime(new Date('2026-12-15T00:01:00+07:00'))
+    await page.reload()
+    const review = page.waitForResponse('**/api/review')
+    await button(page, 'Đến hạn 1').click()
+    expect(await (await review).json()).toEqual({ id: b.id, prompt: b.prompt, options: b.options })
+    await expect(page.locator('.review-comparison, .review-word-context, .option-explanation')).toHaveCount(0)
+    await page.getByRole('radio').nth(correct ? b.correctIndex : (b.correctIndex + 1) % 4).check()
+    const grade = page.waitForResponse('**/api/grade')
+    await button(page, 'Nộp đáp án').click()
+    expect((await (await grade).json()).comparison).toEqual({
+      question: { id: a.id, prompt: a.prompt, options: a.options },
+      answer: { correctIndex: a.correctIndex, explanationsVi: a.explanationsVi },
+    })
+    const comparison = page.locator('.review-comparison')
+    await expect(comparison).toBeVisible()
+    await comparison.locator('summary').press('Enter')
+    for (const question of [a, b]) {
+      await expect(comparison.getByText(question.prompt, { exact: true })).toBeVisible()
+      await expect(comparison.getByText(question.explanationsVi[question.correctIndex], { exact: true })).toBeVisible()
+    }
+    await expect(comparison.getByText('· Đáp án đúng', { exact: true })).toHaveCount(2)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+    if (!correct) await page.screenshot({ path: test.info().outputPath('mobile-comparison.png'), fullPage: true })
+    await button(page, 'Xem kết quả').click()
+    await button(page, 'Xem sổ học').click()
+    await expect(page.locator('.notebook-entry')).toContainText(correct ? 'Nhịp 3 ngày' : 'Nhịp 1 ngày')
+  })
+}
+
+test('ôn đủ nhịp 1, 3, 7 ngày, đã học rồi sai ở A sẽ trở lại lịch 1 ngày', async ({ page }) => {
+  await scheduleFirstCard(page)
+  for (const [day, label, due] of [
+    ['2026-12-15', 'Nhịp 3 ngày', 'Ôn ngày 18 tháng 12'],
+    ['2026-12-18', 'Nhịp 7 ngày', 'Ôn ngày 25 tháng 12'],
+    ['2026-12-25', 'Nhịp 7 ngày', 'Đã học'],
+  ]) {
+    await page.clock.setFixedTime(new Date(day + 'T12:00:00+07:00'))
+    await page.reload()
+    await button(page, 'Đến hạn 1').click()
+    await expect(page.getByRole('heading', { name: b.prompt })).toBeVisible()
+    await expect(page.locator('.review-comparison, .review-word-context, .option-explanation')).toHaveCount(0)
+    await page.getByRole('radio').nth(b.correctIndex).check()
+    await button(page, 'Nộp đáp án').click()
+    await button(page, 'Xem kết quả').click()
+    await button(page, 'Xem sổ học').click()
+    await expect(page.locator('.notebook-entry')).toContainText(label)
+    await expect(page.locator('.notebook-entry')).toContainText(due)
+  }
+  await page.reload()
+  await button(page, 'Sổ lỗi').click()
+  await expect(page.locator('.notebook-entry')).toContainText('Đã học')
+  await button(page, 'Đến hạn').click()
+  await expect(page.getByRole('heading', { name: 'Chưa có thẻ đến hạn' })).toBeVisible()
+  await page.goto('/?lesson=01')
+  await page.getByRole('radio').nth((a.correctIndex + 1) % 4).check()
+  await button(page, 'Nộp đáp án').click()
+  await button(page, 'Sổ lỗi').click()
+  await expect(page.locator('.notebook-entry')).toHaveCount(1)
+  await expect(page.locator('.notebook-entry')).toContainText('Nhịp 1 ngày')
+  await expect(page.locator('.notebook-entry')).toContainText('Ôn ngày 26 tháng 12')
+})
+
+test('giữ lịch cũ khi bài đổi phiên bản và không tải B của bản mới', async ({ page }) => {
+  const calls: string[] = []
+  page.on('request', request => calls.push(new URL(request.url()).pathname))
+  await scheduleFirstCard(page)
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const opening = indexedDB.open('toeic4self-study')
+      opening.onsuccess = () => resolve(opening.result)
+      opening.onerror = () => reject(opening.error)
+    })
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction('notebook', 'readwrite')
+        tx.oncomplete = () => resolve()
+        tx.onerror = () => reject(tx.error)
+        const store = tx.objectStore('notebook')
+        const read = store.openCursor()
+        read.onsuccess = () => {
+          const cursor = read.result!
+          cursor.update({ ...cursor.value, version: cursor.value.version + 1 })
+        }
+      })
+    } finally { db.close() }
+  })
+  await page.clock.setFixedTime(new Date('2026-12-15T00:01:00+07:00'))
+  await page.reload()
+  await button(page, 'Đến hạn').click()
+  await expect(page.getByText(/Có 1 lịch ôn của bài tạm ẩn hoặc cần cập nhật/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Chưa có thẻ đến hạn' })).toBeVisible()
+  await button(page, 'Sổ lỗi').click()
+  await expect(page.locator('.notebook-entry')).toHaveCount(1)
+  await expect(button(page, 'Làm lại bài 01')).toBeVisible()
+  expect(calls).not.toContain('/api/review')
+})
+
 test('xóa tiến độ từ trang riêng tư cũng làm trống sổ ở tab đang mở', async ({ context, page }) => {
   await scheduleFirstCard(page)
   await button(page, 'Sổ lỗi').click()
@@ -115,6 +265,32 @@ test('xóa tiến độ từ trang riêng tư cũng làm trống sổ ở tab đ
   await button(guide, 'Xóa tiến độ trên máy').click()
   await expect(guide.getByText('Đã xóa tiến độ trên trình duyệt.')).toBeVisible()
   await expect(page.locator('.notebook-entry')).toHaveCount(0)
+  await expect(button(page, 'Xóa tiến độ')).toBeDisabled()
+})
+
+test('phản hồi chấm về chậm không khôi phục tiến độ đã xóa ở tab khác', async ({ context, page }) => {
+  await scheduleFirstCard(page)
+  await button(page, 'Câu tiếp theo').click()
+  await page.getByRole('radio').first().check()
+  await page.getByRole('checkbox').check()
+  const pending = Promise.withResolvers<void>()
+  await page.route('**/api/grade', async route => {
+    await pending.promise
+    await route.continue()
+  }, { times: 1 })
+  await button(page, 'Nộp đáp án').click()
+  await expect(button(page, 'Đang chấm…')).toBeDisabled()
+  const guide = await context.newPage()
+  await guide.goto('/huong-dan#rieng-tu')
+  guide.once('dialog', dialog => dialog.accept())
+  await button(guide, 'Xóa tiến độ trên máy').click()
+  await expect(page.getByRole('heading', { name: 'Sổ học đang trống' })).toBeVisible()
+  const grade = page.waitForResponse('**/api/grade')
+  pending.resolve()
+  await grade
+  await page.reload()
+  await button(page, 'Sổ lỗi').click()
+  await expect(page.getByRole('heading', { name: 'Sổ học đang trống' })).toBeVisible()
   await expect(button(page, 'Xóa tiến độ')).toBeDisabled()
 })
 

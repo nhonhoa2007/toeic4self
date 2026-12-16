@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { Pool, type PoolClient } from 'pg'
 import { z } from 'zod'
 import { issueTypes, type ContentRef } from '@/lib/participation'
-import { failure, json } from './api'
+import { body as read, failure, json } from './api'
 import { getContent } from './release'
 
 const id = z.string().min(1).max(128)
@@ -55,31 +55,6 @@ const unavailable = () => failure(503, 'Chưa kết nối được. Vui lòng th
 const limited = () => failure(429, 'Quá nhiều yêu cầu. Vui lòng thử lại sau một phút.')
 const ok = () => json({ ok: true })
 const bot = /bot\b|crawler|spider|slurp|headlesschrome|lighthouse|facebookexternalhit|preview|bingbot|googlebot/i
-
-// Đếm cả nội dung truyền từng phần, không tin riêng Content-Length.
-async function read<T>(request: Request, schema: z.ZodType<T>): Promise<T | null> {
-  if (!request.body || !/^application\/json(?:;|$)/i.test(request.headers.get('content-type') ?? '')) return null
-  const reader = request.body.getReader()
-  const bytes = new Uint8Array(2048)
-  let offset = 0
-  try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      if (offset + value.length > bytes.length) {
-        void reader.cancel().catch(() => {})
-        return null
-      }
-      bytes.set(value, offset)
-      offset += value.length
-    }
-    return schema.parse(JSON.parse(new TextDecoder().decode(bytes.subarray(0, offset))))
-  } catch {
-    return null
-  } finally {
-    reader.releaseLock()
-  }
-}
 
 async function validate(request: Request, ref: ContentRef | null) {
   const content = await getContent(request.headers.get('host') ?? new URL(request.url).host)

@@ -76,10 +76,11 @@ WITH steps AS (
     b.day BETWEEN e.day + 1 AND e.day + 7 AS tried, b.correct AND NOT b.guessed AS reused
   FROM participation.events e LEFT JOIN completed c ON c.start_id = e.id
   LEFT JOIN LATERAL (
+    -- Chỉ lần B đầu tiên đủ điều kiện; đã xem B trước A sai thì không tính lại.
     SELECT r.day,r.correct,r.guessed FROM participation.events r
     WHERE e.first_miss AND r.cohort = e.cohort AND r.browser_hash = e.browser_hash
       AND r.lesson_id = e.lesson_id AND r.version = e.version AND r.card_id = e.card_id
-      AND r.kind = 'review_answered' AND (r.received_at,r.id) > (e.received_at,e.id)
+      AND r.kind = 'review_answered'
     ORDER BY r.received_at,r.id LIMIT 1
   ) b ON true;
 

@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { deckTsv } from '../src/server/deck'
 import { buildRelease, prepareReview, verifyRelease } from '../src/server/release-format'
 import { readCandidate } from './release-content'
+import { reviewStatus } from './review-status'
 
 async function readJson(path: string): Promise<unknown> {
   return JSON.parse(await readFile(path, 'utf8'))
@@ -16,7 +17,18 @@ async function save(path: string, data: unknown) {
 }
 
 async function main() {
-  const [command, input, output, extra] = process.argv.slice(2)
+  const args = process.argv.slice(2)
+  const [command, input, output, extra] = args
+  if (command === 'status' && args.length <= 2) {
+    const lessons = await readCandidate().catch(() => {
+      throw new Error('Ứng viên hoặc nguồn không hợp lệ; kiểm tra nội dung, nguồn và bảng chọn trước khi duyệt.')
+    })
+    const decisions = input !== undefined ? await readJson(input).catch(() => null) : undefined
+    const report = reviewStatus(lessons, decisions)
+    console.log(JSON.stringify(report, null, 2))
+    process.exitCode = report.exitCode
+    return
+  }
   if (command === 'prepare' && input && !output) return save(input, prepareReview(await readCandidate()))
   if (command === 'build' && input && output && !extra) {
     const release = buildRelease(await readCandidate(), await readJson(input))
@@ -34,7 +46,7 @@ async function main() {
     if (process.env.DISABLED_CARD_IDS?.trim()) throw new Error('Đang tạm dừng bản tải.')
     return save(output, deckTsv(release.lessons))
   }
-  throw new Error('Dùng pnpm content:release prepare <duyet.json> | build <duyet.json> <ban.json> | verify <ban.json> | deck <ban.json> <the.tsv>')
+  throw new Error('Dùng pnpm content:release status [duyet.json] | prepare <duyet.json> | build <duyet.json> <ban.json> | verify <ban.json> | deck <ban.json> <the.tsv>')
 }
 
 main().catch(error => {

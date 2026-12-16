@@ -2,9 +2,13 @@
 
 Bản thử nội bộ có **10 chủ đề, 100 thẻ và 50 cặp câu Part 5**. Mỗi bài có 10 thẻ, 5 câu luyện A và 5 câu ôn B. **Cả 10 bài phiên bản 2 đang chờ người duyệt Anh–Việt độc lập.** Xem [nguồn và bảng kiểm](docs/content.md), [kết quả rà soát v2](docs/content-review-v2.md) và [điều kiện mở beta](Ke-hoach-12-tuan.md).
 
+[Trạng thái 23 việc](docs/tien-do-12-tuan.md) phân biệt phần kỹ thuật đã có với việc còn chờ người duyệt, người học và máy chủ đích. [Biên bản tích hợp cuối ngày 16/12/2026](docs/kiem-tra-phat-hanh.md) ghi bản sửa, lệnh kiểm tra, kết quả và bước migration cần chạy khi nâng cấp DB.
+
+Đợt tích hợp 2 đạt **92/92 ca Vitest**, build và diễn tập phát hành; [ba engine trình duyệt](docs/browser-compatibility.md) đạt **111/111 ca** và [Anki native](docs/anki-validation.md) đạt **12 nhóm kiểm tra** trên collection TEST. Kiểm tra headless/khung nhìn cảm ứng chưa thay điện thoại thật; Anki native chưa thay nghiệm thu Desktop tương tác trên bộ đã duyệt.
+
 ## Học thử trên máy
 
-Dùng Node.js 24 và pnpm 10.33.2 như trong CI. Chạy từ thư mục chứa `package.json`.
+Dùng Node.js 24 và pnpm 10.33.2 như trong CI và Docker. Nếu pnpm chưa có, chạy `corepack enable` trên bản Node có Corepack, rồi `corepack pnpm --version` để kiểm tra phiên bản khai báo trong `package.json`. Chạy từ thư mục chứa `package.json`.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -19,9 +23,11 @@ Báo lỗi và đo lường dùng PostgreSQL riêng. Đo lường mặc định 
 
 ## Chuẩn bị duyệt và phát hành
 
-1. Trên máy biên tập, chạy `pnpm content:review v2` nếu chưa có thư mục `releases/v2/`. Lệnh tạo đề giải độc lập, tài liệu đối chiếu và phiếu trống. Giữ riêng các tệp này. Nếu đã có bộ v2, [kiểm tra phiếu và làm theo quy trình duyệt](docs/release.md) trước khi đóng gói.
+1. Trên máy biên tập, chạy `pnpm content:review v2` nếu chưa có thư mục `releases/v2/`. Bộ v2 hiện có đã được kiểm chỉ đọc, vẫn khớp ứng viên và cả 10 quyết định còn pending; không tạo lại hay ghi đè. Dùng `pnpm content:release status releases/v2/duyet.json` để kiểm chỉ đọc: **2** là còn chờ, **0** khi đủ phê duyệt hợp lệ, **1** khi phiếu/nguồn sai hoặc cũ. Xác nhận người duyệt Anh–Việt độc lập và lịch nhận bài, rồi giao riêng `01-de.md` theo [mẫu bàn giao và bằng chứng riêng](docs/content.md#bàn-giao-cho-người-duyệt); chỉ giao đối chiếu sau khi người duyệt chốt đủ 100 lựa chọn.
 2. Sau khi đủ 10 quyết định hợp lệ, dùng `content:release build` và `content:release verify` theo hướng dẫn. Máy chủ cần đường dẫn tuyệt đối `CONTENT_RELEASE_PATH` và khóa `REVIEW_SECRET` tối thiểu 32 ký tự. Khi có cấu hình đường dẫn mà bản phát hành không dùng được, máy chủ ngừng phục vụ bài.
 3. Giữ `ANKI_ENABLED=0` đến khi [thử nhập và cập nhật trên Anki Desktop](docs/anki.md) đạt và được phép mở tải. Đặt `DISABLED_CARD_IDS` để ẩn toàn bộ bài chứa thẻ lỗi và dừng tải TSV. Xem [chuyển bản và quay lại](docs/release.md) cùng [hướng dẫn vận hành](docs/deployment.md).
+
+Chưa nhận được xác nhận người duyệt/lịch duyệt, nhóm học thử và lịch điện thoại thật, máy chủ/người trực hoặc hộp thư hỗ trợ. [Handoff cụ thể](docs/kiem-tra-phat-hanh.md#đầu-vào-thật-còn-thiếu-và-bước-bàn-giao-ngay) liên kết tới phiếu duyệt riêng, mẫu Anki Desktop và quy trình vận hành để tiếp tục khi có các đầu vào đó; chưa có phê duyệt nội dung thật, triển khai hay mở beta.
 
 ## API học tập
 

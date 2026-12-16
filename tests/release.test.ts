@@ -155,6 +155,35 @@ it('chỉ cho xem và chấm đúng B theo lịch 1, 3, 7 ngày Việt Nam, sai 
   expect(await (await submit(b.id, 0, false, third)).json()).not.toHaveProperty('reviewToken')
 })
 
+it('chỉ mở cặp A và lời giải A sau khi đã chấm B đúng phiên bản và đến hạn', async () => {
+  await start()
+  const [lesson] = (await getContent('example.org')).lessons
+  const { a, b, cardId } = lesson.pairs[0]
+  const first = await grade(post({ questionId: a.id, selectedIndex: 1, version: lesson.version }))
+  const answer = await first.json()
+  expect(answer).not.toHaveProperty('comparison')
+  expect(answer.reviewToken).toEqual(expect.any(String))
+  const submit = (reviewToken = answer.reviewToken, version = lesson.version) =>
+    grade(post({ questionId: b.id, selectedIndex: 1, reviewToken, version }))
+  const early = await submit()
+  expect(early.status).toBe(403)
+  expect(await early.json()).not.toHaveProperty('comparison')
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(Date.now() + 86400000)
+  const question = await review(post({ cardId, reviewToken: answer.reviewToken }))
+  expect(Object.keys(await question.json()).sort()).toEqual(['id', 'options', 'prompt'])
+  for (const response of [await submit('invalid'), await submit(answer.reviewToken, lesson.version + 1)]) {
+    expect(response.status).toBeGreaterThanOrEqual(400)
+    expect(await response.json()).not.toHaveProperty('comparison')
+  }
+  const graded = await submit()
+  expect(graded.status).toBe(200)
+  expect((await graded.json()).comparison).toEqual({
+    question: { id: a.id, prompt: a.prompt, options: a.options },
+    answer: { correctIndex: a.correctIndex, explanationsVi: a.explanationsVi },
+  })
+})
+
 it('chặn Anki mặc định, xuất đúng 100 hàng và 9 cột cùng phiên bản đã duyệt, ẩn cả bài lỗi', async () => {
   const { release } = await start()
   expect((await deck(get())).status).toBe(404)

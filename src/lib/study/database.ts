@@ -60,14 +60,16 @@ export async function studyRevision() {
   return (await getStudyDatabase().resets.get('revision')) ?? 0
 }
 
-export function observeStudyRevision(onChange: () => void) {
-  let previous: number | undefined
-  const subscription = liveQuery(studyRevision).subscribe({
-    next(value) {
-      if (previous !== undefined && previous !== value) onChange()
-      previous = value
-    },
-    error() { /* Initial read errors are handled by the study screen. */ },
+export function observeLocalStudyData(
+  onChange: (data: Awaited<ReturnType<typeof getLocalStudyData>>, revision: number) => void,
+  onError: () => void,
+) {
+  const db = getStudyDatabase()
+  const subscription = liveQuery(() => db.transaction('r', db.attempts, db.notebook, db.resets, async () => ({
+    data: await getLocalStudyData(), revision: await studyRevision(),
+  }))).subscribe({
+    next({ data, revision }) { onChange(data, revision) },
+    error: onError,
   })
   return () => subscription.unsubscribe()
 }
@@ -181,8 +183,11 @@ export async function getLocalStudyData() {
 }
 
 export async function getDueEntries(today = vietnamDateKey()): Promise<NotebookEntry[]> {
-  const { notebook } = await getLocalStudyData()
+  const { attempts, notebook } = await getLocalStudyData()
+  const reviewed = new Set(attempts.filter(attempt => attempt.mode === 'review').map(attempt => attempt.cardId))
   return notebook.filter(entry => entry.status === 'due' && isDueOnOrBefore(entry.dueOn, today))
+    .sort((left, right) => Number(reviewed.has(left.cardId)) - Number(reviewed.has(right.cardId)) ||
+      left.dueOn!.localeCompare(right.dueOn!) || left.cardId.localeCompare(right.cardId))
 }
 
 export async function clearLocalStudyData(): Promise<void> {

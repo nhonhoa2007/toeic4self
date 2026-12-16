@@ -10,12 +10,51 @@ export function failure(status: number, error: string) {
   return json({ error }, status)
 }
 
+function sameOrigin(request: Request) {
+  if (request.headers.get('sec-fetch-site') === 'cross-site') return false
+  const origin = request.headers.get('origin')
+  if (origin === null) return true // Các lệnh kiểm tra trực tiếp không gửi Origin.
+  try {
+    const url = new URL(request.url)
+    const protocol = request.headers.get('x-forwarded-proto') ?? url.protocol.slice(0, -1)
+    if (protocol !== 'http' && protocol !== 'https') return false
+    // Proxy giữ Host và đặt lại giao thức; không dùng X-Forwarded-Host do khách gửi.
+    const target = new URL(protocol + '://' + (request.headers.get('host') ?? url.host))
+    return new URL(origin).origin === origin && origin === target.origin
+  } catch {
+    return false
+  }
+}
+
 export async function body<T>(request: Request, schema: z.ZodType<T>) {
-  if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+  if (!sameOrigin(request) || !request.body ||
+      request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
     return null
   }
-  const result = schema.safeParse(await request.json().catch(() => null))
-  return result.success ? result.data : null
+  let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
+  try {
+    reader = request.body.getReader()
+    const bytes = new Uint8Array(2048)
+    let offset = 0
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      // Đếm cả nội dung truyền từng phần, không tin riêng Content-Length.
+      if (offset + value.length > bytes.length) {
+        void reader.cancel().catch(() => {})
+        return null
+      }
+      bytes.set(value, offset)
+      offset += value.length
+    }
+    const value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, offset)))
+    const result = schema.safeParse(value)
+    return result.success ? result.data : null
+  } catch {
+    return null
+  } finally {
+    reader?.releaseLock()
+  }
 }
 
 export async function withContent(request: Request, handle: (lessons: DraftLesson[], release: boolean, ankiEnabled: boolean) => Response) {

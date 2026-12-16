@@ -32,7 +32,13 @@ it('mỗi thẻ trọng tâm chỉ nhận một câu B, chấm cả hai dạng s
     for (const { id, correctIndex, explanationsVi } of [a, b]) {
       for (const selectedIndex of [0, 1, 2, 3]) {
         const answer = await grade(post({ questionId: id, selectedIndex }))
-        expect(await answer.json()).toEqual({ cardId, correctIndex, explanationsVi })
+        expect(await answer.json()).toEqual({
+          cardId, correctIndex, explanationsVi,
+          ...(id === b.id ? { comparison: {
+            question: { id: a.id, prompt: a.prompt, options: a.options },
+            answer: { correctIndex: a.correctIndex, explanationsVi: a.explanationsVi },
+          } } : {}),
+        })
         expect(answer.headers.get('X-Answer-Correct')).toBe(String(selectedIndex === correctIndex))
       }
     }
@@ -51,6 +57,65 @@ it('từ chối dữ liệu thiếu, sai kiểu, sai phạm vi hoặc tự cung 
   for (const response of await Promise.all(invalid)) {
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({ error: expect.any(String) })
+  }
+})
+
+it('giới hạn JSON chấm và ôn ở 2048 byte kể cả khi chia phần hoặc khai sai độ dài', async () => {
+  const { cardId, a } = (await loadDrafts())[0].pairs[0]
+  for (const [handler, input] of [[grade, { questionId: a.id, selectedIndex: 0 }], [review, { cardId }]] as const) {
+    const raw = JSON.stringify(input)
+    const request = (data: string, streamed = false) => new Request('http://localhost/api/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(streamed ? { 'Content-Length': '1' } : {}) },
+      body: streamed ? new ReadableStream({
+        start(controller) {
+          const bytes = new TextEncoder().encode(data)
+          controller.enqueue(bytes.subarray(0, 1000))
+          controller.enqueue(bytes.subarray(1000))
+          controller.close()
+        },
+      }) : data,
+      duplex: 'half',
+    } as RequestInit)
+    expect((await handler(request(raw.padEnd(2048)))).status).toBe(200)
+    expect((await handler(request(raw.padEnd(2049)))).status).toBe(400)
+    expect((await handler(request(raw.padEnd(2049), true))).status).toBe(400)
+    // Chuỗi này dưới 2048 ký tự nhưng vượt 2048 byte UTF-8.
+    const unicode = JSON.stringify({ ...input, reviewToken: 'ế'.repeat(256) }).padEnd(1900)
+    expect((await handler(request(unicode))).status).toBe(400)
+  }
+})
+
+it.each<Record<string, string>>([
+  { origin: 'https://outside.invalid' },
+  { origin: 'null' },
+  { origin: 'http://localhost:3001' },
+  { origin: 'http://localhost/path' },
+  { 'sec-fetch-site': 'cross-site' },
+  { origin: 'http://outside.invalid', 'x-forwarded-host': 'outside.invalid' },
+])('từ chối nộp từ nguồn ngoài hoặc nguồn không hợp lệ: %j', async headers => {
+  const { cardId, a } = (await loadDrafts())[0].pairs[0]
+  for (const [handler, input] of [[grade, { questionId: a.id, selectedIndex: 0 }], [review, { cardId }]] as const) {
+    const response = await handler(new Request('http://localhost/api/', {
+      method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(input),
+    }))
+    expect(response.status).toBe(400)
+    expect(response.headers.get('cache-control')).toContain('no-store')
+  }
+})
+
+it('chấp nhận cùng nguồn cả khi HTTPS kết thúc ở proxy có Host được giữ nguyên', async () => {
+  const { a } = (await loadDrafts())[0].pairs[0]
+  const sources: Record<string, string>[] = [
+    { origin: 'http://localhost', 'sec-fetch-site': 'same-origin' },
+    { origin: 'https://localhost:3000', host: 'localhost:3000', 'x-forwarded-proto': 'https' },
+  ]
+  for (const headers of sources) {
+    const response = await grade(new Request('http://localhost/api/', {
+      method: 'POST', headers: { 'content-type': 'application/json', ...headers },
+      body: JSON.stringify({ questionId: a.id, selectedIndex: 0 }),
+    }))
+    expect(response.status).toBe(200)
   }
 })
 

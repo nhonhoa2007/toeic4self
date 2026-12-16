@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { Answer } from '@/lib/contracts'
 import { body, failure, json, lockedReview, withContent } from '@/server/api'
-import { choiceIndex, identifier } from '@/server/lessons'
+import { choiceIndex, identifier, publicQuestion } from '@/server/lessons'
 import { dueStage, nextToken } from '@/server/review'
 
 const submission = z.strictObject({
@@ -28,6 +28,10 @@ export async function POST(request: Request) {
       const { correctIndex, explanationsVi } = review ? pair.b : pair.a
       const correct = input.selectedIndex === correctIndex
       const answer: Answer = { correctIndex, explanationsVi, cardId: pair.cardId }
+      if (review) answer.comparison = {
+        question: publicQuestion(pair.a),
+        answer: { correctIndex: pair.a.correctIndex, explanationsVi: pair.a.explanationsVi },
+      }
       if (release) answer.reviewToken = nextToken(pair, version, stage, correct, input.guessed ?? false)
       const result = json(answer)
       result.headers.set('X-Answer-Correct', String(correct))

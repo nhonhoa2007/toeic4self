@@ -2,6 +2,18 @@
 
 Tệp TSV là văn bản UTF-8, mỗi dòng một ghi chú, không có hàng tiêu đề. Mỗi ghi chú tạo một thẻ. Lịch ôn Anki và lịch ôn trên web hoạt động độc lập. Tệp chỉ chứa từ vựng và thông tin nguồn, không kèm câu A/B, hình, âm thanh hoặc lịch sử cá nhân.
 
+Ngày 16/12/2026 đã thử bằng **thư viện Anki cài sẵn 26.11, build 3bd44804**, trên collection TEST mới riêng tư: đủ 100 ghi chú/100 thẻ, nhập lại không tăng số, sửa một nghĩa cập nhật đúng một ghi chú, lịch và bản ghi ôn do scheduler Anki tạo vẫn giữ nguyên. Backend Anki cũng kết xuất đủ 100 mặt trước/sau. Đây chưa phải thao tác tương tác trên Anki Desktop với bộ nội dung thật đã duyệt. Xem [biên bản và giới hạn](anki-validation.md); giữ `ANKI_ENABLED=0` đến khi đủ nghiệm thu và người phụ trách cho phép.
+
+## Chạy lại kiểm tra cách ly bằng thư viện Anki
+
+Máy cần có thư viện Python của Anki cùng backend native, pnpm và các gói dự án. Lệnh mặc định dùng `/usr/bin/python` như launcher Anki được cài trên máy kiểm tra; nếu bản cài khác, đặt `ANKI_PYTHON` thành đường dẫn Python có thư viện Anki tương ứng. Không cài plugin hoặc gói Python bằng lệnh này.
+
+```sh
+bash scripts/test-anki.sh
+```
+
+Lệnh tạo bản phát hành có nhãn TEST bằng fixture sẵn có, xuất TSV qua CLI thật rồi nhập bằng importer/scheduler native của Anki. Mọi dữ liệu nằm trong thư mục `/tmp/toeic-anki.*` mới, mode 0700; không chạy launcher/GUI, không tìm hồ sơ có sẵn, không gọi sync hay chạm tài khoản. Mặc định dọn collection và TSV khi kết thúc. Dùng `ANKI_TEST_KEEP=1 bash scripts/test-anki.sh` để giữ bộ TEST, bản sửa một nghĩa, collection và `result.json` cho người kiểm tra; vị trí được in ra sau khi chạy. Các tệp đó chỉ để nghiệm thu, không phân phối như bộ thật.
+
 ## Tạo loại ghi chú một lần
 
 Sao lưu hồ sơ trước khi nhập. Trong **Tools → Manage Note Types**, tạo một loại riêng từ Basic, đặt tên dễ nhận biết như `Chạm Từ Part 5`. Đổi tên hai trường có sẵn, thêm các trường còn lại và sắp xếp đúng thứ tự sau.
@@ -48,6 +60,8 @@ Xem [hướng dẫn nhập tệp văn bản của Anki](https://docs.ankiweb.net
 ## Kiểm tra trước khi mở tải
 
 Người phụ trách dùng [bản đã duyệt](release.md) trên máy biên tập. Lệnh xuất riêng để thử ngay cả khi website còn tắt tải. Lệnh đọc `DISABLED_CARD_IDS` từ môi trường của tiến trình, không tự nạp tệp cấu hình Compose. Nếu đang ẩn bài, dừng cả việc xuất và chia sẻ các bản TSV đã lưu. Cả API và lệnh xuất chỉ cho phép tải khi danh sách chặn để trống.
+
+Kết quả thư viện trên dữ liệu TEST không duyệt thay 10 bài thật, không xác nhận hộp thoại ánh xạ cột của Desktop hoặc độ dễ đọc trong Qt WebView. Các bước tương tác dưới đây vẫn cần người phụ trách làm trên **hồ sơ thử mới** với bộ đã duyệt; không mở collection chính để nghiệm thu. Dùng [mẫu ghi kết quả](anki-validation.md#mẫu-nghiệm-thu-tương-tác-còn-chờ) để lưu bằng chứng.
 
 ```sh
 pnpm content:release deck releases/ban-01.json releases/ban-01.tsv

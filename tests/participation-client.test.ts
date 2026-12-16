@@ -121,6 +121,32 @@ it('hủy yêu cầu đang chờ khi tab khác rút đồng ý, vẫn có thể 
   expect(payload(1)).toEqual(report)
 })
 
+it('đọc đồng ý mới từ tab khác sau khi đã rút đồng ý hoặc xóa sự kiện ở tab này', async () => {
+  setConsent(true)
+  for (const remove of [false, true]) {
+    if (remove) await deleteEvents()
+    else setConsent(false)
+    const key = 'toeic4self.analytics.v1'
+    const browserId = crypto.randomUUID()
+    data.set(key, JSON.stringify({ browserId, source: 'video', status: 'accepted' }))
+    window.dispatchEvent(Object.assign(new Event('storage'), { key }))
+    expect(getConsent()).toBe(true)
+    track(start)
+    expect(payload(send.mock.calls.length - 1)).toMatchObject({ browserId, source: 'video' })
+  }
+})
+
+it('vẫn dừng gửi tại tab này khi không lưu được lựa chọn rút đồng ý', () => {
+  setConsent(true)
+  track(start)
+  vi.spyOn(storage, 'setItem').mockImplementation(() => { throw new Error('Hết bộ nhớ') })
+  setConsent(false)
+  expect(getConsent()).toBe(false)
+  expect(send.mock.calls[0][1]?.signal?.aborted).toBe(true)
+  track(start)
+  expect(send).toHaveBeenCalledTimes(1)
+})
+
 it('không gửi dữ liệu từ lựa chọn đã hỏng', () => {
   setConsent(true)
   const [key, raw] = [...data.entries()][0]

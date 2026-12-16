@@ -41,8 +41,10 @@ export function setConsent(value: boolean): void {
   if (!value) stopSending()
   try {
     const current = readPreference()
-    if (current?.status === 'deleting') return
-    if (!value && !current) return
+    if (current?.status === 'deleting' || (!value && !current)) {
+      stopped = false
+      return
+    }
     const src = new URLSearchParams(window.location.search).get('src')
     const next: Preference = {
       browserId: current?.browserId ?? makeSessionId(),
@@ -51,7 +53,8 @@ export function setConsent(value: boolean): void {
       status: value ? 'accepted' : 'declined',
     }
     localStorage.setItem(preference, JSON.stringify(next))
-    stopped = !value
+    // Sau khi lưu thành công, trạng thái chung chặn gửi; tab khác vẫn có thể cập nhật đồng ý.
+    stopped = false
   } catch {
     stopSending()
   }
@@ -117,9 +120,13 @@ export function track(event: LearningEvent): void {
 export async function deleteEvents(): Promise<void> {
   stopSending()
   const current = readPreference()
-  if (!current) return
+  if (!current) {
+    stopped = false
+    return
+  }
   // Giữ khóa để thử lại cả khi máy chủ đã xóa nhưng phản hồi bị mất.
   localStorage.setItem(preference, JSON.stringify({ ...current, status: 'deleting' }))
+  stopped = false
   await send('/api/events', { browserId: current.browserId }, 'DELETE')
   if (readPreference()?.browserId === current.browserId) localStorage.removeItem(preference)
 }

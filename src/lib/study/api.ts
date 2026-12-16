@@ -26,7 +26,7 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const studyApi = {
-  practice: (lessonId: string) => requestJson<Question[]>('/api/practice?lessonId=' + encodeURIComponent(lessonId)),
+  practice: (lessonId: string, signal?: AbortSignal) => requestJson<Question[]>('/api/practice?lessonId=' + encodeURIComponent(lessonId), { signal }),
   review: (cardId: string, reviewToken?: string) => requestJson<Question>('/api/review', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

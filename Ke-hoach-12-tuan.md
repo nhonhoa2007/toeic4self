@@ -6,7 +6,7 @@
 
 **Khuyến nghị** — Thử hai bài trong tuần đầu. Chỉ mở rộng lên 10 bài khi người học hiểu lời giải và nhóm biên soạn cho thấy khối lượng công việc khả thi. Mở beta công khai ngày 22/02/2027 nếu đạt các điều kiện tại mục 7. Sau hai tuần, quyết định nên mở rộng nội dung hay sửa trải nghiệm.
 
-Đây là kế hoạch để ra mắt website công khai. Việc mở mã nguồn ứng dụng, thu phí và đăng lên nền tảng bên ngoài là ba quyết định riêng. Các con số về người học, giờ công, chi phí và chỉ số dưới đây là giả định để thử. Chưa có dữ liệu sử dụng thật. [Mở bảng theo dõi 23 việc và 100 từ](./Tien-do-12-tuan.html).
+Đây là kế hoạch để ra mắt website công khai. Việc mở mã nguồn ứng dụng, thu phí và đăng lên nền tảng bên ngoài là ba quyết định riêng. Các con số về người học, giờ công, chi phí và chỉ số dưới đây là giả định để thử. Chưa có dữ liệu sử dụng thật. [Trạng thái 23 việc và điều kiện bàn giao](./docs/tien-do-12-tuan.md) cập nhật ngày 16/12/2026; danh sách 100 từ ở mục 3 bên dưới.
 
 ## 1. Bắt đầu từ một tình huống người học hay gặp
 
@@ -84,7 +84,7 @@ Một người phụ trách sản phẩm, lập trình, soạn bản đầu và 
 
 ## 5. Dữ liệu, triển khai và Anki
 
-**Kiến trúc đề xuất** — Một ứng dụng web TypeScript có giao diện và API trong cùng dự án, một PostgreSQL quản lý nội dung và sự kiện tự nguyện. Có thể dùng Next.js nếu phù hợp đội phát triển. Lưu tiến độ khách trên trình duyệt. Biên tập qua tệp có phiên bản và lệnh nhập nội bộ, hạn chế nhu cầu làm màn hình quản trị sớm. Chọn nhà cung cấp sau khi thử phục hồi và kiểm tra giá. Chưa có mã ứng dụng trong thư mục hiện tại.
+**Kiến trúc đã triển khai trong bản thử nội bộ** — Next.js/TypeScript có giao diện và API trong cùng dự án; PostgreSQL chứa kho từ biên tập riêng và schema phản hồi, sự kiện tự nguyện. Phần học đọc tệp nội dung có phiên bản ở máy chủ, tiến độ khách lưu trên trình duyệt. Biên tập qua tệp và lệnh nhập nội bộ. Đã có mã ứng dụng, Docker và diễn tập cục bộ; xem [biên bản kiểm tra](./docs/kiem-tra-phat-hanh.md) và [hướng dẫn vận hành](./docs/deployment.md). Chọn nhà cung cấp và xác nhận giá vẫn là việc cần làm trước triển khai.
 
 | Thành phần cần có | Quy tắc để kiểm thử |
 |---|---|

@@ -35,7 +35,7 @@ import {
   findCard,
   getDueEntries,
   getLocalStudyData,
-  observeStudyRevision,
+  observeLocalStudyData,
   recordPracticeAnswer,
   recordReviewAnswer,
   reviewAvailability,
@@ -124,6 +124,7 @@ function getCompletedSessionCount(attempts: PracticeAttempt[]) {
 
 export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, origin }: StudyProps) {
   const mainRef = useRef<HTMLElement>(null)
+  const practiceLoad = useRef<AbortController | null>(null)
   const requested = lessons.find(item => item.id === requestedId)
   const [screen, setScreen] = useState<Screen>(requested ? 'lesson' : 'home')
   const [activeLessonId, setActiveLessonId] = useState(requested?.id ?? lessons[0].id)
@@ -198,22 +199,20 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
   }
 
   useEffect(() => {
-    let cancelled = false
-    const unsubscribe = observeStudyRevision(() => {
-      setLocalData(EMPTY_LOCAL_DATA)
-      setReviewQueue([])
-      setReviewResults([])
-      setPracticeResults([])
-      setActionError(null)
-      setScreen(current => ['practice', 'summary', 'review', 'review-done'].includes(current) ? 'notebook' : current)
-    })
-    getLocalStudyData().then(data => {
-      if (cancelled) return
+    let previousRevision: number | undefined
+    const unsubscribe = observeLocalStudyData((data, revision) => {
+      if (previousRevision !== undefined && previousRevision !== revision) {
+        setReviewQueue([])
+        setReviewResults([])
+        setPracticeResults([])
+        setActionError(null)
+        setScreen(current => ['practice', 'summary', 'review', 'review-done'].includes(current) ? 'notebook' : current)
+      }
+      previousRevision = revision
       setLocalData(data)
       setStorageState('ready')
       setStorageError(null)
-    }).catch(() => {
-      if (cancelled) return
+    }, () => {
       setStorageState('error')
       setStorageError('Trình duyệt chưa lưu được tiến độ trên thiết bị này. Bạn vẫn có thể học, nhưng lịch ôn có thể không được giữ lại.')
     })
@@ -221,7 +220,6 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
     const timer = window.setInterval(updateDay, 30000)
     window.addEventListener('focus', updateDay)
     return () => {
-      cancelled = true
       unsubscribe()
       window.clearInterval(timer)
       window.removeEventListener('focus', updateDay)
@@ -233,20 +231,37 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
     window.setTimeout(() => setToast(current => current?.text === message ? null : current), 3600)
   }
 
+  function cancelPracticeLoad() {
+    if (practiceLoad.current) {
+      practiceLoad.current.abort()
+      practiceLoad.current = null
+      setPracticeBusy(false)
+    }
+    setWaiting(false)
+  }
+
+  function navigate(next: Screen) {
+    cancelPracticeLoad()
+    setScreen(next)
+  }
+
   function openCards(lesson = activeLesson) {
     if (!lesson) return
     setActiveLessonId(lesson.id)
     setCardIndex(0)
     setCardFlipped(false)
-    setScreen('cards')
+    navigate('cards')
   }
 
   async function startPractice(lesson = activeLesson) {
     if (!lesson || practiceBusy) return
+    const controller = new AbortController()
+    practiceLoad.current = controller
     setActionError(null)
     setPracticeBusy(true)
     try {
-      const questions = await studyApi.practice(lesson.id)
+      const questions = await studyApi.practice(lesson.id, controller.signal)
+      if (practiceLoad.current !== controller) return
       if (questions.length !== 5) throw new Error('Bài học chưa có đủ 5 câu luyện. Vui lòng thử lại sau.')
       setActiveLessonId(lesson.id)
       setPracticeQuestions(questions)
@@ -260,10 +275,14 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
       if (analytics) track({ name: 'lesson_started', sessionId, lessonId: lesson.id, version: lesson.version })
       setScreen('practice')
     } catch (error) {
+      if (practiceLoad.current !== controller) return
       setActionError(error instanceof Error ? error.message : 'Chưa thể mở bài luyện. Vui lòng thử lại.')
     } finally {
-      setPracticeBusy(false)
-      setWaiting(false)
+      if (practiceLoad.current === controller) {
+        practiceLoad.current = null
+        setPracticeBusy(false)
+        setWaiting(false)
+      }
     }
   }
 
@@ -349,6 +368,7 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
 
   async function startReview() {
     if (reviewBusy || reviewLoading) return
+    cancelPracticeLoad()
     setActionError(null)
     setReviewSessionId(makeSessionId())
     setReviewResult(null)
@@ -434,11 +454,17 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
   }
 
   const navItems = [
-    { id: 'home', label: 'Trang chủ', icon: <Home size={18} />, action: () => setScreen('home') },
-    { id: 'cards', label: 'Thẻ học', icon: <Layers size={18} />, action: () => openCards(activeLesson) },
-    { id: 'notebook', label: 'Sổ lỗi', icon: <BookOpen size={18} />, action: () => setScreen('notebook') },
-    { id: 'review', label: 'Đến hạn', icon: <Clock3 size={18} />, action: startReview },
+    { id: 'home', label: 'Trang chủ', icon: <Home size={18} /> },
+    { id: 'cards', label: 'Thẻ học', icon: <Layers size={18} /> },
+    { id: 'notebook', label: 'Sổ lỗi', icon: <BookOpen size={18} /> },
+    { id: 'review', label: 'Đến hạn', icon: <Clock3 size={18} /> },
   ] as const
+
+  function openNavigation(id: typeof navItems[number]['id']) {
+    if (id === 'cards') openCards(activeLesson)
+    else if (id === 'review') void startReview()
+    else navigate(id)
+  }
 
   let content: React.ReactNode
 
@@ -515,7 +541,7 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
   } else if (screen === 'lesson' && activeLesson) {
     content = (
       <section className="lesson-detail content-narrow">
-        <button className="back-link" type="button" onClick={() => setScreen('home')}><ArrowLeft size={17} /> Tất cả bài học</button>
+        <button className="back-link" type="button" onClick={() => navigate('home')}><ArrowLeft size={17} /> Tất cả bài học</button>
         <div className="detail-label-row"><span className="lesson-icon lesson-icon-large">{lessonIcon(activeLesson.id)}</span><span className="lesson-number">BÀI {activeLesson.id}</span>{draft && <span className="lesson-status">Bản nháp cần duyệt</span>}</div>
         <h1>{activeLesson.title}</h1>
         <p className="detail-intro">{topics[activeLesson.id].description}</p>
@@ -541,7 +567,7 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
     const card = activeLesson.cards[cardIndex]
     content = card ? (
       <section className="flashcards-view content-narrow">
-        <button className="back-link" type="button" onClick={() => setScreen('lesson')}><ArrowLeft size={17} /> Quay lại bài học</button>
+        <button className="back-link" type="button" onClick={() => navigate('lesson')}><ArrowLeft size={17} /> Quay lại bài học</button>
         <div className="flashcards-heading"><div><span className="eyebrow">THẺ TỪ · BÀI {activeLesson.id}</span><h1>{activeLesson.title}</h1></div><span className="question-count">{cardIndex + 1} / {activeLesson.cards.length}</span></div>
         <div className="flashcard-progress" role="progressbar" aria-label="Tiến độ thẻ từ" aria-valuemin={0} aria-valuemax={activeLesson.cards.length} aria-valuenow={cardIndex + 1}><span style={{ width: String(((cardIndex + 1) / activeLesson.cards.length) * 100) + '%' }} /></div>
         <button className={'flashcard' + (cardFlipped ? ' flashcard-back' : '')} type="button" aria-pressed={cardFlipped} onClick={() => setCardFlipped(value => !value)} aria-label={cardFlipped ? 'Thẻ đã lật. Bấm để xem mặt trước.' : 'Bấm để lật thẻ và xem nghĩa'}>
@@ -563,7 +589,8 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
   } else if (screen === 'practice' && activeQuestion) {
     content = (
       <section className="practice-view content-narrow">
-        <button className="back-link" type="button" onClick={() => setScreen('lesson')}><ArrowLeft size={17} /> {activeLesson?.title ?? 'Bài học'}</button>
+        <button className="back-link" type="button" onClick={() => navigate('lesson')}><ArrowLeft size={17} /> {activeLesson?.title ?? 'Bài học'}</button>
+        <p className="storage-caption"><ShieldCheck size={16} /> Tiến độ chỉ lưu trên trình duyệt này. Đổi máy hoặc xóa dữ liệu trình duyệt có thể làm mất sổ học. Bạn có thể xóa tiến độ trong Sổ lỗi.</p>
         {storageError && <StorageNotice text={storageError} />}
         <QuestionPanel
           key={activeQuestion.id}
@@ -591,6 +618,7 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
   } else if (screen === 'summary') {
     const correctCount = practiceResults.filter(item => item.correct).length
     const needsReview = practiceResults.filter(item => !item.correct || item.guessed)
+    const nextLesson = lessons.length > 1 ? lessons[(lessons.findIndex(lesson => lesson.id === activeLessonId) + 1) % lessons.length] : null
     // A card can already have a due date from an older practice session.
     const savedCards = new Set(localData.attempts
       .filter(attempt => attempt.sessionId === practiceSessionId && (!attempt.correct || attempt.guessed))
@@ -615,10 +643,11 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
           <div className="summary-clean-note"><Check size={18} /><p>Không có câu sai hoặc được đánh dấu đoán trong phiên này, nên không tạo lịch ôn.</p></div>
         )}
         <div className="summary-actions">
-          {nextDate && <button className="button button-primary" type="button" onClick={() => setScreen('notebook')}>Mở sổ lỗi <ArrowRight size={16} /></button>}
-          <button className={nextDate ? 'button button-secondary' : 'button button-primary'} type="button" onClick={() => startPractice(activeLesson)}>Làm lại bài này <RotateCcw size={16} /></button>
+          {nextDate && <button className="button button-primary" type="button" onClick={() => navigate('notebook')}>Mở sổ lỗi <ArrowRight size={16} /></button>}
+          {needsReview.length === 0 && nextLesson && <button className="button button-primary" type="button" disabled={practiceBusy} onClick={() => startPractice(nextLesson)}>Bài tiếp theo · {nextLesson.title} <ArrowRight size={16} /></button>}
+          <button className={nextDate || (needsReview.length === 0 && nextLesson) ? 'button button-secondary' : 'button button-primary'} type="button" disabled={practiceBusy} onClick={() => startPractice(activeLesson)}>Làm lại bài này <RotateCcw size={16} /></button>
           <ShareButton lessonId={activeLessonId} origin={origin} />
-          <button className="button button-text" type="button" onClick={() => setScreen('home')}>Về trang chủ</button>
+          <button className="button button-text" type="button" onClick={() => navigate('home')}>Về trang chủ</button>
         </div>
         {actionError && <p role="alert" className="inline-error">{actionError}</p>}
         <div className="summary-answer-list">
@@ -648,7 +677,7 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
         <p className="storage-caption"><ShieldCheck size={16} /> Lịch ôn và sổ lỗi chỉ nằm trong bộ nhớ của trình duyệt này. Xóa dữ liệu trình duyệt có thể làm mất tiến độ.</p>
         {storageError && <StorageNotice text={storageError} />}
         {storageState === 'loading' ? <div className="state-panel"><p>Đang đọc sổ học…</p></div> : localData.notebook.length === 0 ? (
-          <div className="empty-panel"><span className="empty-icon"><BookOpen size={24} /></span><h2>Sổ học đang trống</h2><p>Chỉ câu sai hoặc câu được đánh dấu đoán mới được lưu vào đây.</p><button className="button button-primary" type="button" onClick={() => setScreen('home')}>Chọn bài học <ArrowRight size={16} /></button></div>
+          <div className="empty-panel"><span className="empty-icon"><BookOpen size={24} /></span><h2>Sổ học đang trống</h2><p>Chỉ câu sai hoặc câu được đánh dấu đoán mới được lưu vào đây.</p><button className="button button-primary" type="button" onClick={() => navigate('home')}>Chọn bài học <ArrowRight size={16} /></button></div>
         ) : (
           <div className="notebook-list">
             {localData.notebook.map(entry => {
@@ -661,7 +690,7 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
               )
               if (availability === 'outdated' && entry.status === 'due') return (
                 <article className="notebook-entry" key={entry.cardId}>
-                  <div><h2>{found.card.word}</h2><p>Lịch cũ chưa có mã hẹn phù hợp. Làm lại bài và đánh dấu đoán ở từ cần ôn để đặt lịch mới.</p></div>
+                  <div><h2>{found.card.word}</h2><p>Lịch ôn thuộc phiên bản cũ hoặc chưa có mã hẹn phù hợp. Làm lại bài và đánh dấu đoán ở từ cần ôn để đặt lịch mới.</p></div>
                   <button type="button" className="button button-secondary" disabled={practiceBusy} onClick={() => startPractice(found.lesson)}>Làm lại bài {entry.lessonId}</button>
                 </article>
               )
@@ -681,7 +710,7 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
     const hasQueue = reviewQueue.length > 0
     content = (
       <section className="review-view content-narrow">
-        <button className="back-link" type="button" onClick={() => setScreen('home')}><ArrowLeft size={17} /> Trang chủ</button>
+        <button className="back-link" type="button" onClick={() => navigate('home')}><ArrowLeft size={17} /> Trang chủ</button>
         <div className="review-heading"><span className="eyebrow">ÔN TẬP CÂU B</span><h1>Ôn những từ đã đến hạn.</h1><p>Câu mới giúp bạn thử lại cùng nghĩa trong một ngữ cảnh khác.</p></div>
         {storageError && <StorageNotice text={storageError} />}
         {unavailableCount > 0 && <p className="storage-caption">Có {unavailableCount} lịch ôn của bài tạm ẩn hoặc cần cập nhật. Xem Sổ lỗi để biết thêm.</p>}
@@ -691,7 +720,7 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
             <button className="button button-primary" type="button" onClick={startReview}>Bắt đầu ôn <ArrowRight size={16} /></button>
           </div>
         ) : !hasQueue ? (
-          <div className="empty-panel"><span className="empty-icon"><Clock3 size={24} /></span><h2>Chưa có thẻ đến hạn</h2><p>Khi bạn sai hoặc đánh dấu đoán, câu ôn mới sẽ xuất hiện theo lịch 1, 3 và 7 ngày.</p><button className="button button-primary" type="button" onClick={() => setScreen('home')}>Chọn bài học <ArrowRight size={16} /></button></div>
+          <div className="empty-panel"><span className="empty-icon"><Clock3 size={24} /></span><h2>Chưa có thẻ đến hạn</h2><p>Khi bạn sai hoặc đánh dấu đoán, câu ôn mới sẽ xuất hiện theo lịch 1, 3 và 7 ngày.</p><button className="button button-primary" type="button" onClick={() => navigate('home')}>Chọn bài học <ArrowRight size={16} /></button></div>
         ) : reviewQuestion && reviewLesson ? (
           <>
             {currentReviewCard && <div className="review-word-context"><span>TỪ ĐANG ÔN</span><strong>{currentReviewCard.card.word}</strong><small>{currentReviewCard.card.meaningVi} · {currentReviewCard.card.partOfSpeech}</small></div>}
@@ -735,23 +764,23 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
         <div className="summary-icon"><CheckCircle2 size={31} /></div><span className="eyebrow">HOÀN TẤT LƯỢT ÔN</span><h1>Đã ôn xong {reviewResults.length} từ.</h1>
         <p className="summary-intro">Bạn có {correctCount} câu đúng không đoán, đủ điều kiện qua mốc ôn hiện tại. Câu sai hoặc đánh dấu đoán cần ôn lại sau 1 ngày.</p>
         {savedCount < reviewResults.length && !storageError && <StorageNotice text="Chưa xác nhận được toàn bộ lịch ôn trong lượt này." />}
-        <div className="summary-actions"><button className="button button-primary" type="button" onClick={() => setScreen('notebook')}>Xem sổ học <ArrowRight size={16} /></button><button className="button button-secondary" type="button" onClick={() => setScreen('home')}>Về trang chủ</button></div>
+        <div className="summary-actions"><button className="button button-primary" type="button" onClick={() => navigate('notebook')}>Xem sổ học <ArrowRight size={16} /></button><button className="button button-secondary" type="button" onClick={() => navigate('home')}>Về trang chủ</button></div>
         {storageError && <StorageNotice text={storageError} />}
       </section>
     )
   } else {
-    content = <section className="state-panel"><p>Chọn một bài học để bắt đầu.</p><button type="button" className="button button-primary" onClick={() => setScreen('home')}>Về trang chủ</button></section>
+    content = <section className="state-panel"><p>Chọn một bài học để bắt đầu.</p><button type="button" className="button button-primary" onClick={() => navigate('home')}>Về trang chủ</button></section>
   }
 
   return (
     <div className="study-app">
       <a className="skip-link" href="#main-content">Bỏ qua điều hướng</a>
       <header className="app-header">
-        <button className="brand-mark" type="button" onClick={() => setScreen('home')} aria-label="Về trang chủ">
+        <button className="brand-mark" type="button" onClick={() => navigate('home')} aria-label="Về trang chủ">
           <span className="brand-icon"><BookOpen size={21} /></span><span className="brand-wordmark"><strong>Chạm Từ</strong><small>Học tiếng Anh qua ngữ cảnh</small></span>
         </button>
         <nav className="desktop-nav" aria-label="Điều hướng chính">
-          {navItems.map(item => <button key={item.id} type="button" className={screen === item.id || (item.id === 'home' && screen === 'lesson') ? 'nav-link is-active' : 'nav-link'} onClick={item.action}>{item.icon}<span>{item.label}</span>{item.id === 'review' && dueEntries.length > 0 && <span className="nav-count">{dueEntries.length}</span>}</button>)}
+          {navItems.map(item => <button key={item.id} type="button" className={screen === item.id || (item.id === 'home' && screen === 'lesson') ? 'nav-link is-active' : 'nav-link'} onClick={() => openNavigation(item.id)}>{item.icon}<span>{item.label}</span>{item.id === 'review' && dueEntries.length > 0 && <span className="nav-count">{dueEntries.length}</span>}</button>)}
         </nav>
         {draft ? <span className="header-beta"><span /> Bản thử nội bộ</span> : <Link className="guide-link" href="/huong-dan">Hướng dẫn</Link>}
       </header>
@@ -765,7 +794,7 @@ export function StudyApp({ lessons, draft, analytics, ankiEnabled, requestedId, 
       <Footer ankiEnabled={ankiEnabled} />
 
       <nav className="mobile-nav" aria-label="Điều hướng chính">
-        {navItems.map(item => <button key={item.id} type="button" className={screen === item.id || (item.id === 'home' && screen === 'lesson') ? 'mobile-nav-item is-active' : 'mobile-nav-item'} onClick={item.action} aria-current={screen === item.id ? 'page' : undefined}>{item.icon}<span>{item.label}</span>{item.id === 'review' && dueEntries.length > 0 && <span className="mobile-nav-count">{dueEntries.length}</span>}</button>)}
+        {navItems.map(item => <button key={item.id} type="button" className={screen === item.id || (item.id === 'home' && screen === 'lesson') ? 'mobile-nav-item is-active' : 'mobile-nav-item'} onClick={() => openNavigation(item.id)} aria-current={screen === item.id ? 'page' : undefined}>{item.icon}<span>{item.label}</span>{item.id === 'review' && dueEntries.length > 0 && <span className="mobile-nav-count">{dueEntries.length}</span>}</button>)}
       </nav>
     </div>
   )

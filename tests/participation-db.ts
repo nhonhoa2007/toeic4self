@@ -63,6 +63,26 @@ async function verifyThresholds() {
   assert.deepEqual(ops('report', day, day), result)
 }
 
+async function verifyFirstBExposure() {
+  // B đã học sau một A đoán đúng không thể trở thành câu mới sau một A sai về sau.
+  const browser = Buffer.alloc(32, 97)
+  await db.query(`INSERT INTO participation.events
+      (browser_hash, session_id, cohort, source, lesson_id, version, received_at,
+       kind, card_id, question_id, variant, correct, guessed, first_start, first_miss)
+    SELECT $1, gen_random_uuid(), 'public', 'origin', '01', 1,
+      current_date - 14 + n * interval '1 day',
+      CASE WHEN n % 2 = 0 THEN 'answer_submitted' ELSE 'review_answered' END,
+      'first-b-card', CASE WHEN n % 2 = 0 THEN 'first-b-a' ELSE 'first-b-b' END,
+      CASE WHEN n % 2 = 0 THEN 'A' ELSE 'B' END, n <> 2, n = 0, false, n = 2
+    FROM generate_series(0,3) n`, [browser])
+  const result = await db.query(`SELECT
+      count(*) FILTER (WHERE mature AND first_miss) AS missed,
+      count(*) FILTER (WHERE mature AND tried) AS tried,
+      count(*) FILTER (WHERE mature AND tried AND reused) AS reused
+    FROM participation.outcomes WHERE browser_hash = $1`, [browser])
+  assert.deepEqual(result.rows[0], { missed: '1', tried: '0', reused: '0' })
+}
+
 async function run() {
   await db.connect()
   assert.equal((await db.query('SHOW unix_socket_directories')).rows[0].unix_socket_directories, socket)
@@ -184,6 +204,7 @@ async function run() {
   await submit(event, { ...sample, browserId: randomUUID(), startedIn: ['public'] })
   assert.equal(ops('report').totals.at(-1).starts, 0)
   await verifyThresholds()
+  await verifyFirstBExposure()
 
   const burst = { ...sample, sessionId: randomUUID(), browserId: randomUUID() }
   await submit(event, JSON.stringify(burst).padEnd(2049), 400)

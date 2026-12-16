@@ -148,6 +148,29 @@ export function QuestionPanel({
           <p>{card.exampleVi}</p>
         </details>
       )}
+      {mode === 'review' && result?.comparison && (
+        <details className="explanation-detail review-comparison">
+          <summary>So sánh câu A và câu B</summary>
+          {[
+            { label: 'Câu A · Lần luyện', question: result.comparison.question, answer: result.comparison.answer },
+            { label: 'Câu B · Lần ôn', question, answer: result },
+          ].map(item => (
+            <section key={item.question.id}>
+              <h3>{item.label}</h3>
+              <p lang="en">{item.question.prompt}</p>
+              <ol type="A">
+                {item.question.options.map((option, index) => (
+                  <li key={index}>
+                    <span lang="en">{option}</span>
+                    {index === item.answer.correctIndex && <strong> · Đáp án đúng</strong>}
+                    <p>{item.answer.explanationsVi[index]}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </details>
+      )}
       <div className="question-actions">
         {!result ? (
           <button className="button button-primary button-submit" type="button" onClick={onSubmit} disabled={selectedIndex === null || submitting}>

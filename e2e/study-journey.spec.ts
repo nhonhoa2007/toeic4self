@@ -161,6 +161,32 @@ test('lỗi ghi sổ ở câu đầu không được báo đã lên lịch dù c
   await expect(page.getByRole('button', { name: 'Mở sổ lỗi' })).toHaveCount(0)
 })
 
+test('đúng chắc chắn cả 5 câu giữ sổ trống và không tạo lịch giả', async ({ page }) => {
+  await practiceWithGuesses(page, 0)
+  await expect(page.locator('.score-panel')).toContainText('5')
+  await expect(page.locator('.summary-clean-note')).toContainText('không tạo lịch ôn')
+  await expect(page.locator('.summary-review-note')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Bài tiếp theo · ' + lessonTwo.title, exact: true }).click()
+  await expect(page.getByRole('heading', { name: lessonTwo.pairs[0].a.prompt })).toBeVisible()
+  await page.reload()
+  await page.getByRole('button', { name: 'Sổ lỗi', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Sổ học đang trống' })).toBeVisible()
+  await page.getByRole('button', { name: 'Trang chủ', exact: true }).click()
+  await expect(page.locator('.progress-metrics strong').first()).toHaveText('1')
+})
+
+test('không có IndexedDB vẫn làm đủ 5 câu, giữ lời giải và báo rõ lịch chưa lưu', async ({ page }) => {
+  await page.addInitScript(() => {
+    IDBFactory.prototype.open = () => { throw new DOMException('Chặn lưu trữ', 'SecurityError') }
+  })
+  await practiceWithGuesses(page, 1)
+  await expect(page.locator('.summary-answer-row')).toHaveCount(5)
+  await expect(page.locator('.storage-notice')).toContainText('Chưa xác nhận được lịch ôn cho 1 nghĩa')
+  await expect(page.locator('.summary-review-note')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Sổ lỗi', exact: true }).click()
+  await expect(page.locator('.storage-notice')).toContainText('chưa lưu được tiến độ')
+})
+
 for (const start of [2, 4, 6, 8]) {
   const topics = lessons.slice(start, start + 2)
   test('luyện và ôn chung hai chủ đề ' + topics.map(topic => topic.id).join(' và '), async ({ page }) => {

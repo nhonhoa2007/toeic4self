@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 import Dexie from 'dexie'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { Answer, Card, Question } from '@/lib/contracts'
-import { clearLocalStudyData, getLocalStudyData, getStudyDatabase, recordPracticeAnswer, recordReviewAnswer, reviewAvailability, studyRevision } from './database'
+import { clearLocalStudyData, getDueEntries, getLocalStudyData, getStudyDatabase, recordPracticeAnswer, recordReviewAnswer, reviewAvailability, studyRevision } from './database'
 
 const question: Question = { id: 'q-01', prompt: 'Choose the word.', options: ['receipt', 'invoice', 'coupon', 'refund'] }
 const answer: Answer = {
@@ -77,6 +77,16 @@ it('giữ phiên bản cũ trong lịch sử và thay mã hẹn khi chấm ôn',
   expect(attempts.map(item => item.version)).toEqual([2, 2])
   expect(attempts[0]).not.toHaveProperty('reviewToken')
   expect(notebook).toMatchObject([{ reviewToken: 'next-token', intervalDays: 3 }])
+})
+
+it('ưu tiên câu B chưa thử trước các câu đã ôn đến hạn', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-12-14T12:00:00+07:00'))
+  await recordPracticeAnswer('seen', '01', question, { ...answer, cardId: 'a-seen' }, 0, true)
+  await recordPracticeAnswer('unseen', '01', question, { ...answer, cardId: 'z-unseen' }, 1, false)
+  vi.setSystemTime(new Date('2026-12-15T12:00:00+07:00'))
+  await recordReviewAnswer('review', '01', { ...question, id: 'review-seen' }, { ...answer, cardId: 'a-seen' }, 0, false)
+  expect((await getDueEntries('2026-12-18')).map(entry => entry.cardId)).toEqual(['z-unseen', 'a-seen'])
 })
 
 it('giữ lịch cũ nhưng chặn ôn khi thiếu mã, đổi phiên bản hoặc bài tạm ẩn', async () => {

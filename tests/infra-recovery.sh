@@ -80,8 +80,30 @@ DO $$ BEGIN
   END IF;
 END $$;
 SQL
+# Không chỉ thử hộp lỗi: giữ cả sự kiện, dấu xóa, hạn mức và số gộp trong bản sao.
+"$compose" exec -T -u postgres db psql -X -v ON_ERROR_STOP=1 -U operator -d participation <<'SQL'
+INSERT INTO participation.events
+  (browser_hash, session_id, cohort, source, kind, lesson_id, version, first_start, first_miss)
+VALUES (decode(repeat('ab',32),'hex'), gen_random_uuid(), 'closed', 'origin', 'lesson_started', '01', 1, true, false);
+INSERT INTO participation.erased (digest, expires_at)
+VALUES (decode(repeat('cd',32),'hex'), now() + interval '10 minutes');
+INSERT INTO participation.limits (action, minute, total)
+VALUES ('event', date_trunc('minute',now()), 7);
+INSERT INTO participation.archive SELECT * FROM participation.live_daily WHERE dimension='channel';
+UPDATE participation.issues SET state='confirmed', blocking=true WHERE id=(SELECT min(id) FROM participation.issues);
+SQL
+fingerprints() {
+  "$compose" exec -T -u postgres db psql -XqAt -v ON_ERROR_STOP=1 -U operator -d participation <<'SQL'
+SELECT format('SELECT %L, md5(coalesce(string_agg(row_to_json(t)::text, E''\n'' ORDER BY row_to_json(t)::text), '''')) FROM %I.%I t',
+  tablename, schemaname, tablename)
+FROM pg_tables WHERE schemaname='participation' ORDER BY tablename
+\gexec
+SQL
+}
+fingerprints > "$work/before"
 copy=$(scripts/infra-backup.sh)
 grep -Fx 'issues|3' "$copy/counts"
+for table in archive erased events limits; do grep -Fx "$table|1" "$copy/counts"; done
 # Cô lập probe và dung lượng ổ đĩa, chỉ kiểm tra cảnh báo bản sao.
 (
   curl() { printf 200; }
@@ -101,12 +123,21 @@ if ! restored=$(scripts/infra-restore.sh "$copy" 2> "$work/restore.log"); then
   exit 1
 fi
 [[ $restored =~ ^toeic-restore-[a-f0-9]{20}$ ]]
+INFRA_PROJECT="$restored" fingerprints > "$work/after"
+diff -u "$work/before" "$work/after"
 INFRA_PROJECT="$restored" "$compose" exec -T -u postgres db psql -XAt -v ON_ERROR_STOP=1 -U operator -d participation \
   -c "SELECT count(*) FROM participation.issues WHERE kind='technical'" | grep -Fx 3
 INFRA_PROJECT="$restored" "$compose" exec -T -u postgres db psql -XAt -v ON_ERROR_STOP=1 -U learner_api -d participation \
-  -c "SELECT count(state) FROM participation.issues WHERE state='open'" | grep -Fx 3
+  -c "SELECT count(state) FROM participation.issues WHERE state='open'" | grep -Fx 2
+# Sequence và quyền ghi cũng phải dùng được sau pg_restore. Hoàn tác bản ghi thử.
+INFRA_PROJECT="$restored" "$compose" exec -T -u postgres db psql -X -v ON_ERROR_STOP=1 -U learner_api -d participation <<'SQL'
+BEGIN;
+INSERT INTO participation.issues (request_id, cohort, lesson_id, version, kind)
+VALUES (gen_random_uuid(), 'internal', '01', 1, 'technical');
+ROLLBACK;
+SQL
 cat "$copy/counts"
-echo "Đã khôi phục và đối chiếu từng bảng trong $((SECONDS - start)) giây."
+echo "Đã khôi phục, đối chiếu số dòng và nội dung cả 5 bảng có dữ liệu trong $((SECONDS - start)) giây."
 printf x >> "$copy/data.dump"
 if scripts/infra-restore.sh "$copy"; then exit 1; fi
 echo 'Đã chặn bản sao sai mã băm.'

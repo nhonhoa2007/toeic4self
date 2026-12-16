@@ -12,17 +12,27 @@ Trên máy biên tập, chạy `pnpm content:review v2` **một lần** nếu ch
 | `02-doi-chieu.md` | Mở sau khi giải xong. Kiểm tra băm từng bài, 100 thẻ, đáp án và 400 lời giải. |
 | `duyet.json` | Lưu bản trắng gốc. Dùng bản sao `releases/duyet-01.json` để ghi quyết định thực tế. |
 
-Để kiểm tra bộ đã có trước khi điền, tạo phiếu trắng tạm bằng `prepare` rồi so sánh. Nếu `cmp` báo khác, dừng để kiểm tra phiên bản, băm và tình trạng điền phiếu. Không ghi đè quyết định đã có.
+Kiểm tra ứng viên và phiếu đang dùng trước khi giao người duyệt. Hai lệnh dưới chỉ đọc; với ứng viên chưa có quyết định độc lập, mã thoát **2** là kết quả đang chờ bình thường.
 
 ```sh
-(
-  set -e
-  work=$(mktemp -d)
-  trap 'rm -f "$work/blank.json" && rmdir "$work"' EXIT
-  pnpm content:release prepare "$work/blank.json"
-  cmp "$work/blank.json" releases/v2/duyet.json
-)
+pnpm content:release status
+pnpm content:release status releases/v2/duyet.json
 ```
+
+`status [duyet.json]` kiểm tra lại ứng viên, bộ nguồn và bảng chọn trước khi đọc quyết định. Kết quả JSON có `ready`, `exitCode`, mười dòng `lessons` với `id`, `version`, `status`, `action` và các lỗi chung trong `errors`. Không có tên người biên soạn/người duyệt, thời điểm riêng hay dữ liệu trường lạ. Không truyền phiếu thì cả mười bài đều `pending`; lệnh không tự tìm hoặc suy đoán quyết định trong thư mục phát hành.
+
+| Trạng thái từng bài | Hành động tiếp theo |
+| --- | --- |
+| `pending` | Chưa có dòng quyết định hoặc phiếu vẫn chờ; giao giải độc lập và đối chiếu. Các ô trống của mẫu `prepare` được phép trong trạng thái này. |
+| `approved` | Quyết định hợp lệ, phiên bản và băm khớp ứng viên. Tiếp tục kiểm cuối và quyết định phát hành. |
+| `stale` | Phiên bản hoặc băm không khớp. Giữ phiếu cũ, tạo bộ mới bằng tên riêng và duyệt lại phần thay đổi; không sửa băm bằng tay. |
+| `invalid` | Sửa trường được chỉ ra, quyết định trùng hoặc sai thứ tự; cần danh tính độc lập và thời điểm thực có múi giờ. |
+
+Mã thoát `0` chỉ khi đủ mười quyết định `approved`, đúng thứ tự 01–10 và vượt cùng kiểm tra chặt của `build`. Mã `2` khi còn bài chờ hoặc thiếu quyết định và không có lỗi khác. Mã `1` khi có bài `stale`/`invalid`, JSON không đọc được, dòng thừa/không rõ bài, tham số sai hoặc nguồn/ứng viên không hợp lệ; lỗi nguồn/ứng viên được báo ở stderr trước khi có bảng đáng tin cậy. Nếu vừa có bài chờ vừa có lỗi, mã `1` ưu tiên. Đừng đặt lệnh dự kiến trả `2` trong chuỗi `set -e` mà chưa xử lý mã này.
+
+Lệnh không ghi phiếu, tạo tệp phát hành hoặc bật nội dung. `ready: true` chỉ xác nhận các quyết định nội dung đủ điều kiện cho `build`; vẫn cần bằng chứng kiểm cuối hai cặp mỗi bài và quyết định vận hành riêng. `build`/`verify` vẫn từ chối toàn bộ đợt khi thiếu một phê duyệt hợp lệ.
+
+**Giao việc ngay với bộ v2** — Người phụ trách xác nhận một người đủ năng lực Anh–Việt khác người biên soạn và lịch giải. Giao trước riêng `releases/v2/01-de.md`; sau khi nhận lại lựa chọn và dấu hiệu đủ 100 câu mới giao `02-doi-chieu.md`. Dùng [hướng dẫn và mẫu bằng chứng riêng](content.md#bàn-giao-cho-người-duyệt) để ghi kết quả, giữ nguyên phiếu trắng v2 và ghi quyết định thực vào một bản sao tên riêng như `releases/duyet-v2-review.json`. Sau khi người duyệt điền, chạy `pnpm content:release status releases/duyet-v2-review.json`; còn câu tranh cãi thì giữ `pending`. Không tạo lại thư mục v2 khi bộ này còn khớp.
 
 Lệnh đọc `content/lessons.json`, dùng `readImport()` kiểm tra 1.250 mục từ và bảng mục 3 trong [kế hoạch](../Ke-hoach-12-tuan.md). Mỗi thẻ phải khớp ID, bài, vị trí, từ có dấu, nguồn và giấy phép. Bản này cố định nguồn 1.0.0, 80 mục có hai nguồn và 20 mục chỉ có TSL. Nếu thay nguồn hoặc kế hoạch, cần rà quyền, cập nhật phiên bản, ghi công và hai mã băm trong `src/server/release-format.ts` sau khi kiểm tra thay đổi. Mã thứ nhất do `readImport()` trả về. Mã thứ hai băm mảng các hàng `[lessonId, card.id, card.word, card.license, card.sourceIds]` theo thứ tự kế hoạch.
 
